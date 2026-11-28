@@ -66,3 +66,22 @@ button,a{font-family:inherit}a{color:inherit;text-decoration:none}button{cursor:
 @media(max-width:1100px){.dashboard-container{grid-template-columns:225px minmax(0,1fr)}.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:750px){.dashboard-container{display:block}.sidebar{display:none}.top-header{padding:0 22px}.welcome-section{min-height:330px;padding:55px 20px}.welcome-section h1{font-size:37px;letter-spacing:-1.7px}.library-section{padding:0 22px}.previous-section{padding:24px 22px 32px}.project-grid{grid-template-columns:1fr}.project-preview{min-height:200px}.dashboard-footer{padding:20px 22px}}
 @media(max-width:420px){.welcome-section h1{font-size:31px}.library-tabs{gap:17px}.tab-button{font-size:10px}.view-all-link{font-size:9px}.previous-heading h2{font-size:15px}}
+
+/* Responsive navigation and finishing details */
+.mobile-workspace-nav{display:none}
+.welcome-section h1{max-width:850px;text-wrap:balance}
+.empty-library{padding:48px 24px}
+.empty-library-icon{width:42px;height:42px;margin:0 auto 16px;display:grid;place-items:center;border-radius:50%;background:#e9eee7;color:var(--sage);font-size:19px}
+.empty-library h3{font-family:Manrope,sans-serif;font-size:15px;font-weight:600;color:var(--ink)}
+.empty-library p{max-width:350px;margin:8px auto 0;color:var(--text-secondary);font-size:11px;line-height:1.7}
+.empty-library a{display:inline-flex;align-items:center;gap:9px;margin-top:19px;padding:10px 14px;border-radius:5px;background:var(--sage);color:#fff;font-size:10px;font-weight:600}
+.empty-library a:hover{background:#435a49}
+.project-title:hover h3{color:var(--sage)}
+.presentation-menu-options a:focus-visible,.presentation-menu-options button:focus-visible,.confirm-actions button:focus-visible{outline:2px solid var(--sage-light);outline-offset:1px}
+@media(max-width:750px){
+  .mobile-workspace-nav{position:sticky;top:0;z-index:10;display:flex;gap:6px;padding:9px 18px;border-bottom:1px solid var(--line);background:#f6f5f2f2;backdrop-filter:blur(14px)}
+  .mobile-workspace-nav a{flex:1;padding:10px 7px;border-radius:5px;color:var(--text-secondary);font-size:10px;font-weight:600;text-align:center;white-space:nowrap}
+  .mobile-workspace-nav a:hover,.mobile-workspace-nav a.active{background:#e7ece5;color:#405745}
+  .welcome-section{padding-top:48px}
+}
+@media(prefers-reduced-motion:reduce){.project-card,.project-card:hover,.create-button,.create-button:hover{transition:none;transform:none}}

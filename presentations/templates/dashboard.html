@@ -34,6 +34,11 @@
     <header class="top-header"><span class="workspace-label">PERSONAL WORKSPACE</span>
       <div class="header-actions"><details class="profile-menu-wrap"><summary class="profile-trigger" aria-label="Open account menu"><span class="header-avatar">{{ request.user.first_name|default:request.user.email|slice:':1'|upper }}</span></summary><div class="profile-dropdown"><div class="account-email">Signed in as<br><strong>{{ request.user.email }}</strong></div><a href="{% url 'account_settings' %}">Account settings</a><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Sign out</button></form></div></details></div>
     </header>
+    <nav class="mobile-workspace-nav" aria-label="Workspace navigation">
+      <a href="{% url 'user_dashboard' %}" class="active">Workspace</a>
+      <a href="{% url 'index' %}">New presentation</a>
+      <a href="#previous-presentations">Saved</a>
+    </nav>
     <section class="welcome-section">
       <p class="welcome-eyebrow">YOUR WORSHIP WORKSPACE</p>
       <h1>Welcome back<span>.</span><br>{{ request.user.first_name|default:'What are we creating today?' }}</h1>
@@ -72,7 +77,7 @@
         {% endfor %}
       </div>
       {% else %}
-      <div class="empty-library">No presentations saved yet.<br><a href="{% url 'index' %}">Create your first presentation →</a></div>
+      <div class="empty-library"><span class="empty-library-icon" aria-hidden="true">▤</span><h3>Your library starts here</h3><p>Presentations you create will be saved here for your next service.</p><a href="{% url 'index' %}">Create your first presentation <span aria-hidden="true">→</span></a></div>
       {% endif %}
     </section>
     <footer class="dashboard-footer"><span>SELAH © 2026</span><span>Built for worship.</span></footer>

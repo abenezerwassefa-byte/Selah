@@ -534,6 +534,11 @@
         }
 
         body { background: var(--background); color: var(--white); }
+        nav { position: sticky; top: 0; background: rgba(246, 245, 242, .9); backdrop-filter: blur(16px); border-bottom-color: rgba(32, 34, 31, .08); }
+        .nav-links a, .login-link { transition: color .18s ease; }
+        .signup-button, .primary-button, .secondary-button { border-radius: 6px; }
+        .feature-card { transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+        .feature-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(35, 38, 30, .07); }
         .hero {
             isolation: isolate;
             z-index: 1;
@@ -568,6 +573,7 @@
         }
         @media (prefers-reduced-motion: reduce) {
             .hero::before { animation: none; }
+            .feature-card, .feature-card:hover, .signup-button, .signup-button:hover { transition: none; transform: none; }
         }
         .eyebrow { border-color: #78907a40; color: #627b66; }
         .eyebrow::before { background: #78907a; }
