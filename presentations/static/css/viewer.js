@@ -147,7 +147,7 @@ fullscreenBtn.addEventListener("click", toggleFullscreen);
 
 function updateFullscreenButton() {
     const isFullscreen = document.fullscreenElement === presentationContainer;
-    fullscreenBtn.textContent = isFullscreen ? "Exit fullscreen · Esc" : "Fullscreen";
+    fullscreenBtn.textContent = isFullscreen ? "Exit fullscreen (Esc)" : "Fullscreen";
     fullscreenBtn.setAttribute("aria-label", isFullscreen ? "Exit fullscreen" : "Enter fullscreen");
     fullscreenBtn.title = isFullscreen ? "Exit fullscreen (Esc)" : "Enter fullscreen";
 }
