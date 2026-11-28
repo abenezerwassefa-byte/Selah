@@ -10,7 +10,7 @@
           content="Create beautiful worship presentations from your lyrics with Selah.">
 
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 
         :root {
             --background: #08070d;
@@ -519,6 +519,44 @@
                 text-align: center;
             }
         }
+
+        /* Shared Selah palette: warm paper, charcoal and sage. */
+        :root {
+            --background: #f6f5f2;
+            --surface: #fbfaf8;
+            --surface-light: #eeede8;
+            --purple: #526c58;
+            --purple-light: #78907a;
+            --white: #20221f;
+            --muted: #777970;
+            --border: #e7e6e0;
+        }
+
+        body { background: var(--background); color: var(--white); }
+        .hero::before { background: rgba(120, 144, 122, .13); }
+        .eyebrow { border-color: #78907a40; color: #627b66; }
+        .eyebrow::before { background: #78907a; }
+        .hero h1, .section-heading h2, .cta h2 { font-family: Manrope, 'DM Sans', sans-serif; color: var(--white); }
+        .hero h1 span, .logo span, .footer-brand span { color: #78907a; }
+        .signup-button, .primary-button { background: #526c58; color: #fff; }
+        .signup-button:hover, .primary-button:hover { background: #435a49; }
+        .secondary-button { border-color: #d9d9d1; color: #777970; }
+        .secondary-button:hover { border-color: #78907a; color: #435a49; }
+        .preview { background: #eeede8; border-color: #e2e1da; box-shadow: 0 24px 70px rgba(35, 38, 30, .10); }
+        .dot { background: #d2d2ca; }
+        .preview-content { background: radial-gradient(ellipse at center, #303b32 0%, #171a18 70%); }
+        .preview-content small { color: #b7c7b2; }
+        .preview-content h2 { font-family: Georgia, serif; }
+        .preview-content p { color: #c1c8bd; }
+        .features { background: #eeede8; }
+        .feature-card { background: #fbfaf8; border-color: #e4e3dc; }
+        .feature-card:hover { border-color: #9eaf9d; }
+        .feature-icon { background: #e8eee6; color: #637b66; }
+        .step-number { border-color: #b9c5b5; color: #637b66; }
+        .cta { background: radial-gradient(ellipse at center, #e9eee6 0%, #f6f5f2 72%); }
+        footer { border-color: #e7e6e0; }
+        .hero-description, .section-heading p, .feature-card p, .step p, .cta p { color: #777970; }
+        .hero-note, footer p { color: #92948c; }
     </style>
 </head>
 
@@ -657,11 +695,11 @@
 
                     <div class="feature-icon">↓</div>
 
-                    <h3>PowerPoint Export</h3>
+                    <h3>Present on Selah</h3>
 
                     <p>
-                        Generate and download presentation files that
-                        you can use with your existing presentation setup.
+                        Open your saved lyric slides directly on Selah,
+                        ready to present with simple, distraction-free controls.
                     </p>
 
                 </div>
@@ -719,11 +757,11 @@
 
                     <div class="step-number">03</div>
 
-                    <h3>Generate and Download</h3>
+                    <h3>Present with Selah</h3>
 
                     <p>
-                        Generate your presentation and download
-                        your PowerPoint file.
+                        Open your saved presentation on Selah and follow
+                        each lyric slide from the screen.
                     </p>
 
                 </div>
