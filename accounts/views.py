@@ -51,8 +51,6 @@ def signup_view(request):
 
 
 def login_view(request):
-    if request.user.is_authenticated:
-        return redirect('user_dashboard')
     error = ''
     if request.method == 'POST':
         email = request.POST.get('email', '').strip().lower()
