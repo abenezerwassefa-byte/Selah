@@ -25,7 +25,7 @@ Selah is a Django web app for preparing and presenting worship lyrics. Signed-in
 - PostgreSQL through `dj-database-url` and Psycopg
 - HTML, CSS, and JavaScript
 
-The project currently has no `requirements.txt`; install the runtime dependencies with the command below.
+Install the runtime dependencies from `requirements.txt`.
 
 ## Run locally
 
@@ -49,7 +49,7 @@ source .venv/bin/activate
 
 ```bash
 python -m pip install --upgrade pip
-python -m pip install "Django==6.1.3" "dj-database-url==3.1.2" "psycopg[binary]==3.3.9" "python-dotenv==1.2.4"
+python -m pip install -r requirements.txt
 ```
 
 ### 3. Create a local environment file
