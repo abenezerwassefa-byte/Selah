@@ -1,431 +1,70 @@
 {% load static %}
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Selah | Dashboard</title>
-
-    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selah | Your workspace</title><link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+  <style>
+    .sidebar-navigation{display:flex;flex-direction:column}.previous-link{color:#c4bdcf}.previous-link.active{color:white}
+    .profile-menu-wrap{position:relative}.profile-menu-wrap>summary{list-style:none;cursor:pointer}.profile-menu-wrap>summary::-webkit-details-marker{display:none}
+    .profile-dropdown{position:absolute;right:0;bottom:calc(100% + 9px);z-index:20;width:210px;padding:7px;border:1px solid var(--border);border-radius:9px;background:#171421;box-shadow:0 14px 38px #0006}
+    .header-actions .profile-dropdown{top:calc(100% + 12px);bottom:auto}.profile-dropdown a,.profile-dropdown button{display:block;width:100%;padding:11px 12px;border:0;border-radius:6px;background:transparent;color:#e8e3ef;text-align:left;font-size:12px;text-decoration:none}.profile-dropdown a:hover,.profile-dropdown button:hover{background:#ffffff0c}
+    .profile-dropdown .account-email{padding:9px 12px 11px;color:#9991a8;font-size:10px;overflow-wrap:anywhere;border-bottom:1px solid var(--border);margin-bottom:5px}
+    .profile-trigger{display:flex;align-items:center;gap:10px}.profile-trigger .header-avatar{border:0;cursor:pointer}.header-actions{position:relative}
+    .sidebar .profile-trigger{width:100%;border:0;background:none;color:inherit;text-align:left}.sidebar .profile-menu-wrap{flex:1;min-width:0}.sidebar .profile-trigger .profile-information{flex:1;min-width:0}
+    .previous-section{padding:0 45px 48px}.previous-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:20px}.previous-heading h2{font-size:19px;margin:0 0 6px}.previous-heading p{font-size:11px;color:var(--text-secondary);margin:0}.empty-library{padding:35px;border:1px dashed var(--border);border-radius:10px;text-align:center;color:var(--text-secondary);font-size:12px}.empty-library a{display:inline-block;margin-top:12px;color:var(--purple-light)}.saved-card{display:block;color:inherit;text-decoration:none}.saved-card .project-preview{background-size:cover;background-position:center}.saved-card:hover .project-preview{border-color:#a78bfa77}.saved-card .project-information h3{font-size:12px}.slide-count{font-size:8px}
+    .dashboard-footer{margin-top:auto}
+    @media(max-width:750px){.previous-section{padding:0 22px 35px}.header-actions{gap:8px}}
+  </style>
 </head>
-
 <body>
-
-    <div class="dashboard-container">
-
-        <!-- SIDEBAR -->
-
-        <aside class="sidebar">
-
-            <div class="sidebar-header">
-                <a href="#" class="logo">SELAH<span>.</span></a>
-
-                <button class="sidebar-toggle">☰</button>
-            </div>
-
-
-            <nav class="sidebar-navigation">
-
-                <a href="#" class="nav-item active">
-                    <span class="nav-icon">⌂</span>
-                    Dashboard
-                </a>
-
-                <a href="#" class="nav-item">
-                    <span class="nav-icon">＋</span>
-                    New Presentation
-                </a>
-
-                <a href="#" class="nav-item">
-                    <span class="nav-icon">⌕</span>
-                    Search
-                </a>
-
-
-                <div class="nav-section">
-                    <span>WORKSPACE</span>
-                </div>
-
-                <a href="#" class="nav-item">
-                    <span class="nav-icon">▤</span>
-                    My Presentations
-                </a>
-
-                <a href="#" class="nav-item">
-                    <span class="nav-icon">▦</span>
-                    Templates
-                </a>
-
-
-                <div class="sidebar-divider"></div>
-
-
-                <div class="nav-section">
-                    <span>PREFERENCES</span>
-                </div>
-
-                <a href="#" class="nav-item">
-                    <span class="nav-icon">⚙</span>
-                    Settings
-                </a>
-
-                <a href="#" class="nav-item">
-                    <span class="nav-icon">?</span>
-                    Help & Support
-                </a>
-
-            </nav>
-
-
-            <!-- SIDEBAR BOTTOM -->
-
-            <div class="sidebar-bottom">
-
-                <div class="upgrade-card">
-                    <div>
-                        <h4>Make worship meaningful.</h4>
-                        <p>Create your next presentation.</p>
-                    </div>
-
-                    <a href="#" class="upgrade-link">→</a>
-                </div>
-
-
-                <div class="profile-section">
-
-                    <div class="profile-avatar">AW</div>
-
-                    <div class="profile-information">
-                        <h4>Abenezer Assefa</h4>
-                        <p>Personal Workspace</p>
-                    </div>
-
-                    <button class="profile-menu">⋮</button>
-
-                </div>
-
-            </div>
-
-        </aside>
-
-
-
-        <!-- MAIN CONTENT -->
-
-        <main class="main-content">
-
-            <!-- TOP HEADER -->
-
-            <header class="top-header">
-
-                <div>
-                    <span class="workspace-label">PERSONAL WORKSPACE</span>
-                </div>
-
-                <div class="header-actions">
-                    <button class="notification-button">♧</button>
-                    <div class="header-avatar">AW</div>
-                </div>
-
-            </header>
-
-
-
-            <!-- WELCOME SECTION -->
-
-            <section class="welcome-section">
-
-                <p class="welcome-eyebrow">YOUR WORSHIP WORKSPACE</p>
-
-                <h1>
-                    Welcome back<span>.</span><br>
-                    What are we creating today?
-                </h1>
-
-                <p class="welcome-description">
-                    Create, organize, and present worship lyrics
-                    with clarity and simplicity.
-                </p>
-
-
-                <a href="{% url 'index' %}" class="create-button">
-                    <span>＋</span>
-                    Create a presentation
-                    <span class="button-arrow">→</span>
-                </a>
-
-            </section>
-
-
-
-            <!-- PROJECTS AND TEMPLATES -->
-
-            <section class="library-section">
-
-                <div class="library-header">
-
-                    <div class="library-tabs">
-
-                        <button class="tab-button active"
-                                data-tab="recent">
-                            Recent Projects
-                        </button>
-
-                        <button class="tab-button"
-                                data-tab="templates">
-                            Templates
-                        </button>
-
-                    </div>
-
-                    <a href="#" class="view-all-link">
-                        View all <span>↗</span>
-                    </a>
-
-                </div>
-
-
-
-                <!-- RECENT PROJECTS -->
-
-                <div class="tab-content active" id="recent">
-
-                    <div class="section-heading">
-                        <div>
-                            <h2>Recent projects</h2>
-                            <p>Pick up where you left off.</p>
-                        </div>
-                    </div>
-
-
-                    <div class="project-grid">
-
-
-                        <article class="project-card">
-
-                            <div class="project-preview preview-purple">
-                                <span class="preview-label">SELAH</span>
-
-                                <div class="preview-content">
-                                    <h3>Amazing Grace</h3>
-                                    <p>How sweet the sound</p>
-                                </div>
-
-                                <span class="slide-count">12 SLIDES</span>
-                            </div>
-
-                            <div class="project-information">
-                                <div>
-                                    <h3>Sunday Worship</h3>
-                                    <p>Edited recently</p>
-                                </div>
-
-                                <button class="card-menu">⋮</button>
-                            </div>
-
-                        </article>
-
-
-
-                        <article class="project-card">
-
-                            <div class="project-preview preview-black">
-                                <span class="preview-label">SELAH</span>
-
-                                <div class="preview-content">
-                                    <h3>Great Is Thy Faithfulness</h3>
-                                    <p>Morning by morning</p>
-                                </div>
-
-                                <span class="slide-count">8 SLIDES</span>
-                            </div>
-
-                            <div class="project-information">
-                                <div>
-                                    <h3>Midweek Fellowship</h3>
-                                    <p>Edited 2 days ago</p>
-                                </div>
-
-                                <button class="card-menu">⋮</button>
-                            </div>
-
-                        </article>
-
-
-
-                        <article class="project-card">
-
-                            <div class="project-preview preview-gold">
-                                <span class="preview-label">SELAH</span>
-
-                                <div class="preview-content">
-                                    <h3>Holy Forever</h3>
-                                    <p>All the angels cry</p>
-                                </div>
-
-                                <span class="slide-count">15 SLIDES</span>
-                            </div>
-
-                            <div class="project-information">
-                                <div>
-                                    <h3>Evening Service</h3>
-                                    <p>Edited 5 days ago</p>
-                                </div>
-
-                                <button class="card-menu">⋮</button>
-                            </div>
-
-                        </article>
-
-
-                    </div>
-
-                </div>
-
-
-
-                <!-- TEMPLATES -->
-
-                <div class="tab-content" id="templates">
-
-                    <div class="section-heading">
-                        <div>
-                            <h2>Presentation templates</h2>
-                            <p>Start with a design that fits your service.</p>
-                        </div>
-                    </div>
-
-
-                    <div class="project-grid">
-
-
-                        <article class="project-card">
-
-                            <div class="project-preview preview-purple">
-                                <span class="preview-label">SELAH</span>
-
-                                <div class="preview-content">
-                                    <h3>Modern Worship</h3>
-                                    <p>Clean and minimal</p>
-                                </div>
-
-                                <span class="slide-count">TEMPLATE</span>
-                            </div>
-
-                            <div class="project-information">
-                                <div>
-                                    <h3>Modern Worship</h3>
-                                    <p>Minimal · Purple</p>
-                                </div>
-
-                                <button class="template-arrow">→</button>
-                            </div>
-
-                        </article>
-
-
-
-                        <article class="project-card">
-
-                            <div class="project-preview preview-black">
-                                <span class="preview-label">SELAH</span>
-
-                                <div class="preview-content">
-                                    <h3>Classic Dark</h3>
-                                    <p>Timeless and elegant</p>
-                                </div>
-
-                                <span class="slide-count">TEMPLATE</span>
-                            </div>
-
-                            <div class="project-information">
-                                <div>
-                                    <h3>Classic Dark</h3>
-                                    <p>Minimal · Black</p>
-                                </div>
-
-                                <button class="template-arrow">→</button>
-                            </div>
-
-                        </article>
-
-
-
-                        <article class="project-card">
-
-                            <div class="project-preview preview-gold">
-                                <span class="preview-label">SELAH</span>
-
-                                <div class="preview-content">
-                                    <h3>Grace & Glory</h3>
-                                    <p>Warm and elegant</p>
-                                </div>
-
-                                <span class="slide-count">TEMPLATE</span>
-                            </div>
-
-                            <div class="project-information">
-                                <div>
-                                    <h3>Grace & Glory</h3>
-                                    <p>Elegant · Gold</p>
-                                </div>
-
-                                <button class="template-arrow">→</button>
-                            </div>
-
-                        </article>
-
-
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <footer class="dashboard-footer">
-                <span>SELAH © 2026</span>
-                <span>Built for worship.</span>
-            </footer>
-
-        </main>
-
+<div class="dashboard-container">
+  <aside class="sidebar">
+    <div class="sidebar-header"><a href="{% url 'user_dashboard' %}" class="logo">SELAH<span>.</span></a><span style="color:var(--muted);font-size:10px">✳</span></div>
+    <nav class="sidebar-navigation">
+      <a href="{% url 'user_dashboard' %}" class="nav-item active"><span class="nav-icon">⌂</span>Workspace</a>
+      <a href="{% url 'index' %}" class="nav-item"><span class="nav-icon">＋</span>New presentation</a>
+      <a href="#previous-presentations" class="nav-item previous-link"><span class="nav-icon">▤</span>Previous presentations</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="upgrade-card"><div><h4>Make worship meaningful.</h4><p>Create your next presentation.</p></div><a href="{% url 'index' %}" class="upgrade-link">→</a></div>
+      <details class="profile-menu-wrap">
+        <summary class="profile-trigger"><span class="profile-avatar">{{ request.user.first_name|default:request.user.email|slice:':1'|upper }}</span><span class="profile-information"><span style="display:block;font-size:11px;font-weight:600">{{ request.user.get_full_name|default:request.user.email }}</span><span style="display:block;margin-top:4px;color:var(--text-secondary);font-size:10px">Personal workspace</span></span><span class="profile-menu">⋮</span></summary>
+        <div class="profile-dropdown"><div class="account-email">{{ request.user.email }}</div><a href="{% url 'account_settings' %}">Account settings</a><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Sign out</button></form></div>
+      </details>
     </div>
+  </aside>
 
+  <main class="main-content">
+    <header class="top-header"><span class="workspace-label">PERSONAL WORKSPACE</span>
+      <div class="header-actions"><details class="profile-menu-wrap"><summary class="profile-trigger" aria-label="Open account menu"><span class="header-avatar">{{ request.user.first_name|default:request.user.email|slice:':1'|upper }}</span></summary><div class="profile-dropdown"><div class="account-email">Signed in as<br><strong>{{ request.user.email }}</strong></div><a href="{% url 'account_settings' %}">Account settings</a><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Sign out</button></form></div></details></div>
+    </header>
+    <section class="welcome-section">
+      <p class="welcome-eyebrow">YOUR WORSHIP WORKSPACE</p>
+      <h1>Welcome back<span>.</span><br>{{ request.user.first_name|default:'What are we creating today?' }}</h1>
+      <p class="welcome-description">Create, organize, and present worship lyrics with clarity and simplicity.</p>
+      <a href="{% url 'index' %}" class="create-button"><span>＋</span>Create a presentation<span class="button-arrow">→</span></a>
+    </section>
 
-
-    <!-- TAB SWITCHING -->
-
-    <script>
-
-        const tabButtons = document.querySelectorAll('.tab-button');
-        const tabContents = document.querySelectorAll('.tab-content');
-
-        tabButtons.forEach(button => {
-
-            button.addEventListener('click', () => {
-
-                const target = button.dataset.tab;
-
-                tabButtons.forEach(tab => {
-                    tab.classList.remove('active');
-                });
-
-                tabContents.forEach(content => {
-                    content.classList.remove('active');
-                });
-
-                button.classList.add('active');
-
-                document.getElementById(target).classList.add('active');
-
-            });
-
-        });
-
-    </script>
-
+    <section class="previous-section" id="previous-presentations">
+      <div class="previous-heading"><div><h2>Previous presentations</h2><p>Your saved lyric decks, ready whenever you need them.</p></div><span class="slide-count">{{ presentations|length }} SAVED</span></div>
+      {% if presentations %}
+      <div class="project-grid">
+        {% for item in presentations %}
+        <a class="project-card saved-card" href="{% url 'presentation_view' item.pk %}">
+          <div class="project-preview preview-black" style="background-color:{{ item.background }};">
+            <span class="preview-label">SELAH</span><div class="preview-content"><h3>{{ item.slides.0|default:item.title|linebreaksbr }}</h3></div><span class="slide-count">{{ item.slides|length }} SLIDES</span>
+          </div>
+          <div class="project-information"><div><h3>{{ item.title }}</h3><p>{{ item.created_at|date:'M j, Y' }}</p></div><span class="template-arrow">↗</span></div>
+        </a>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-library">No presentations saved yet.<br><a href="{% url 'index' %}">Create your first presentation →</a></div>
+      {% endif %}
+    </section>
+    <footer class="dashboard-footer"><span>SELAH © 2026</span><span>Built for worship.</span></footer>
+  </main>
+</div>
 </body>
 </html>

@@ -7,6 +7,7 @@ const slides = document.querySelectorAll(".slide");
 const previousBtn = document.getElementById("previousBtn");
 const nextBtn = document.getElementById("nextBtn");
 const fullscreenBtn = document.getElementById("fullscreenBtn");
+const presentationContainer = document.querySelector(".presentation-container");
 
 const currentSlideDisplay = document.getElementById("currentSlide");
 const totalSlidesDisplay = document.getElementById("totalSlides");
@@ -129,7 +130,7 @@ function toggleFullscreen() {
 
     if (!document.fullscreenElement) {
 
-        document.documentElement.requestFullscreen();
+        presentationContainer.requestFullscreen();
 
     }
 
@@ -143,6 +144,16 @@ function toggleFullscreen() {
 
 
 fullscreenBtn.addEventListener("click", toggleFullscreen);
+
+function updateFullscreenButton() {
+    const isFullscreen = document.fullscreenElement === presentationContainer;
+    fullscreenBtn.textContent = isFullscreen ? "Exit fullscreen · Esc" : "Fullscreen";
+    fullscreenBtn.setAttribute("aria-label", isFullscreen ? "Exit fullscreen" : "Enter fullscreen");
+    fullscreenBtn.title = isFullscreen ? "Exit fullscreen (Esc)" : "Enter fullscreen";
+}
+
+document.addEventListener("fullscreenchange", updateFullscreenButton);
+updateFullscreenButton();
 
 
 // ==============================

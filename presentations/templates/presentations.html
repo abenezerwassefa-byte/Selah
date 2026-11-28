@@ -1,199 +1,62 @@
-<!DOCTYPE html>
+{% load static %}
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Selah | Worship Presentations</title>
-
-    {% load static %}
-    <link rel="stylesheet" href="{% static 'css/presentations.css' %}">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f2">
+  <title>Selah — Create a lyric deck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/presentations.css' %}">
+  <style>.title-box input{width:100%;height:42px;padding:0 14px;border:0;outline:0;background:transparent;color:#373a35;font:12px 'DM Sans',sans-serif}.title-box input::placeholder{color:#b2b3ae}.lyrics-heading{margin-top:17px}</style>
 </head>
-
 <body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Selah home"><span class="brand-mark">s</span><span>selah<span class="brand-dot">.</span></span></a>
+    <div class="topbar-right"><a class="saved-state" href="{% url 'user_dashboard' %}"><i></i> Previous presentations</a><a class="avatar" href="{% url 'account_settings' %}" aria-label="Account settings">{{ request.user.first_name|default:request.user.email|slice:':1'|upper }}</a></div>
+  </header>
 
-    <div class="app-container">
+  <main class="layout">
+    <section class="editor">
+      <div class="eyebrow"><span class="eyebrow-icon">✳</span> LYRIC PRESENTATION BUILDER</div>
+      <h1>Make room for<br><em>every voice.</em></h1>
+      <p class="lede">Turn your song lyrics into a clear, beautiful presentation—ready for the room.</p>
 
-        <!-- Sidebar -->
-        <aside class="sidebar">
+      {% if error %}<div class="error-message" role="alert">{{ error }}</div>{% endif %}
+      <form method="post" action="{% url 'generate_presentation' %}" enctype="multipart/form-data" id="song-form">
+        {% csrf_token %}
+        <div class="field-heading"><label for="presentation-title">Presentation name</label><span class="optional">OPTIONAL</span></div>
+        <div class="lyrics-box title-box"><input type="text" id="presentation-title" name="title" placeholder="e.g. Sunday morning worship" maxlength="200"></div>
+        <div class="field-heading lyrics-heading"><label for="lyrics">Your lyrics</label><span class="optional">PASTE OR TYPE</span></div>
+        <div class="lyrics-box">
+          <textarea id="lyrics" name="lyrics" placeholder="Paste your song lyrics here…&#10;&#10;Amazing grace, how sweet the sound&#10;That saved a wretch like me&#10;I once was lost, but now am found&#10;Was blind, but now I see" required>{{ lyrics|default:'' }}</textarea>
+          <div class="lyrics-meta"><span><span class="sparkle">✦</span> Selah arranges two lyric lines per slide</span><span id="line-count">0 lines</span></div>
+        </div>
 
-            <div class="brand">
-                <h1>selah<span>.</span></h1>
-                <p>WORSHIP PRESENTATIONS</p>
-            </div>
+        <div class="settings-title"><div><h2>Make it yours</h2><p>A few thoughtful touches for your screen.</p></div><span class="sliders-icon">☷</span></div>
+        <div class="settings-grid">
+          <div class="setting"><label for="background">Background color</label><div class="color-control"><input type="color" id="background" name="background" value="#171a18"><span id="background-value">#171A18</span></div></div>
+          <div class="setting"><label for="text-color">Text color</label><div class="color-control"><input type="color" id="text-color" name="text_color" value="#ffffff"><span id="text-color-value">#FFFFFF</span></div></div>
+          <div class="setting"><label for="font">Typeface</label><select name="font" id="font"><option value="Manrope">Manrope</option><option value="Arial">Arial</option><option value="Georgia">Georgia</option><option value="Verdana">Verdana</option><option value="Trebuchet MS">Trebuchet MS</option></select></div>
+          <div class="setting"><label for="font-size">Font size <span id="font-size-value">42</span><span class="unit">px</span></label><input class="range" type="range" name="font_size" id="font-size" min="24" max="72" value="42"></div>
+          <div class="setting opacity-setting"><label for="font-opacity">Text transparency <span id="opacity-value">100%</span></label><input class="range" type="range" name="font_opacity" id="font-opacity" min="20" max="100" value="100"></div>
+          <div class="setting"><label for="background-image">Background image <span class="unit">OPTIONAL</span></label><label class="upload-control" for="background-image"><span>＋</span><span id="upload-label">Choose an image</span><input type="file" name="background_image" id="background-image" accept="image/png,image/jpeg,image/webp"></label></div>
+        </div>
+        <button class="create-button" type="submit"><span class="button-sparkle">✦</span> Create presentation <span class="button-arrow">↗</span></button>
+        <p class="privacy-note"><span>◌</span> Saved privately to your account.</p>
+      </form>
+    </section>
 
-            <nav class="navigation">
-                <a href="#" class="nav-link active">
-                    <span>▦</span> Create Presentation
-                </a>
-
-                <a href="#" class="nav-link">
-                    <span>◷</span> Recent Presentations
-                </a>
-
-                <a href="#" class="nav-link">
-                    <span>⚙</span> Settings
-                </a>
-            </nav>
-
-            <div class="sidebar-footer">
-                <p>Made for worship.</p>
-                <span>SELAH © 2026</span>
-            </div>
-
-        </aside>
-
-
-        <!-- Main Content -->
-        <main class="main-content">
-
-            <header class="topbar">
-                <div>
-                    <p class="breadcrumb">WORKSPACE / CREATE</p>
-                    <h2>Create Presentation</h2>
-                </div>
-
-                <div class="user-profile">
-                    <div class="avatar">G</div>
-                    <span>Guest User</span>
-                </div>
-            </header>
-
-
-            <section class="workspace">
-
-                <div class="intro">
-                    <h3>Turn lyrics into slides.</h3>
-                    <p>
-                        Paste your worship lyrics below and Selah will
-                        transform them into a presentation ready for worship.
-                    </p>
-                </div>
-
-
-                <form method="POST" action="{% url 'generate_presentation' %}">
-
-                    {% csrf_token %}
-
-                    <!-- Lyrics Input -->
-                    <div class="section-header">
-                        <div>
-                            <h4>Song Lyrics</h4>
-                            <p>Paste your complete song lyrics. Selah will organize them into slides.</p>
-                        </div>
-
-                        <span class="required">REQUIRED</span>
-                    </div>
-
-                    <div class="lyrics-container">
-
-                        <textarea
-                            name="lyrics"
-                            id="lyrics"
-                            placeholder="Paste your worship lyrics here...
-
-Amazing grace, how sweet the sound
-That saved a wretch like me
-
-I once was lost, but now am found
-Was blind, but now I see"
-                            required
-                        ></textarea>
-
-                        <div class="input-footer">
-                            <span>Selah will determine the slide divisions automatically.</span>
-                            <span id="character-count">0 characters</span>
-                        </div>
-
-                    </div>
-
-
-                    <!-- Presentation Settings -->
-                    <div class="settings-section">
-
-                        <div class="section-header">
-                            <div>
-                                <h4>Presentation Settings</h4>
-                                <p>Customize the appearance of your slides.</p>
-                            </div>
-                        </div>
-
-                        <div class="settings-grid">
-
-                            <div class="form-group">
-                                <label for="font">Font Family</label>
-
-                                <select name="font" id="font">
-                                    <option value="Arial">Arial</option>
-                                    <option value="Aptos">Aptos</option>
-                                    <option value="Georgia">Georgia</option>
-                                    <option value="Calibri">Calibri</option>
-                                </select>
-                            </div>
-
-
-                            <div class="form-group">
-                                <label for="font-size">Font Size</label>
-
-                                <select name="font_size" id="font-size">
-                                    <option value="32">32 pt</option>
-                                    <option value="36" selected>36 pt</option>
-                                    <option value="40">40 pt</option>
-                                    <option value="44">44 pt</option>
-                                </select>
-                            </div>
-
-
-                            <div class="form-group">
-                                <label for="background">Background</label>
-
-                                <select name="background" id="background">
-                                    <option value="black">Black</option>
-                                    <option value="dark">Dark Gray</option>
-                                    <option value="white">White</option>
-                                </select>
-                            </div>
-
-
-                            <div class="form-group">
-                                <label for="text-color">Text Color</label>
-
-                                <select name="text_color" id="text-color">
-                                    <option value="white">White</option>
-                                    <option value="black">Black</option>
-                                    <option value="gold">Gold</option>
-                                </select>
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- Submit -->
-                    <div class="submit-section">
-                        <button type="submit">
-                            Generate Presentation
-                        </button>
-                    </div>
-
-                </form>
-
-            </section>
-
-        </main>
-
-    </div>
-
-
-    <script>
-        const lyricsInput = document.getElementById("lyrics");
-        const characterCount = document.getElementById("character-count");
-
-        lyricsInput.addEventListener("input", function () {
-            characterCount.textContent =
-                `${lyricsInput.value.length} characters`;
-        });
-    </script>
-
+    <aside class="preview-column">
+      <div class="preview-heading"><div><span class="preview-label">LIVE PREVIEW</span><span class="preview-caption">Your slides, as they’ll appear</span></div><span class="live-pill"><i></i> LIVE</span></div>
+      <div class="screen-shell"><div class="screen" id="preview-screen"><div class="screen-top"><span class="screen-brand">SELAH<span>.</span></span><span class="screen-mark">✳</span></div><div class="screen-lyrics" id="preview-lyrics"><span>Amazing grace, how sweet the sound</span><span>That saved a wretch like me</span></div><div class="screen-bottom"><span id="preview-count">01 / 02</span><span>WORSHIP PRESENTATION</span></div></div></div>
+      <div class="preview-controls"><span class="preview-note"><span>✦</span> A little more room to sing.</span><span class="keyboard-hint">← <b>→</b></span></div>
+      <div class="how-card"><span class="how-icon">✳</span><div><strong>Thoughtfully arranged</strong><p>Each slide holds two lyric lines. Blank lines mark a new verse.</p></div><span class="how-arrow">↗</span></div>
+      <div class="footnote">MADE WITH CARE, FOR THE MOMENTS THAT MATTER.</div>
+    </aside>
+  </main>
+  <script src="{% static 'css/editor.js' %}"></script>
 </body>
 </html>

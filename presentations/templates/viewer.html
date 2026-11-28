@@ -7,26 +7,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Selah | Presentation</title>
+    <title>Selah | {{ presentation.title|default:'Presentation' }}</title>
 
     <link rel="stylesheet" href="{% static 'css/viewer.css' %}">
 </head>
 
 <body>
 
-    <main class="presentation-container" 
-    style="--slide-font: '{{ font|default:'Arial' }}';
-        --slide-font-size: {{ font_size|default:36 }}pt;
-        --slide-background:
-            {% if background == 'white' %}#ffffff
-            {% elif background == 'dark' %}#141419
-            {% else %}#000000{% endif %};
-        --slide-text-color:
-            {% if text_color == 'black' %}#000000
-            {% elif text_color == 'gold' %}#dcbe78
-            {% else %}#ffffff{% endif %};
-            "
-    >
+    <main class="presentation-container"
+      style="--slide-font: '{{ font|default:'Manrope' }}'; --slide-font-size: {{ font_size|default:42 }}px; --slide-background: {{ background|default:'#171a18' }}; --slide-text-color: {{ text_color|default:'#ffffff' }}; --slide-text-opacity: {{ font_opacity|default:1 }}; {% if background_image %}background-image: linear-gradient(#0002,#0002),url({{ background_image }});{% endif %}">
+
+        <button id="fullscreenBtn" class="fullscreen-btn" type="button" aria-label="Enter fullscreen">Fullscreen</button>
 
         <!-- Presentation Header -->
         <header class="presentation-header">
@@ -36,9 +27,6 @@
                 <span class="presentation-label">PRESENTATION</span>
             </div>
 
-            <button id="fullscreenBtn" class="fullscreen-btn">
-                Fullscreen
-            </button>
         </header>
 
 
