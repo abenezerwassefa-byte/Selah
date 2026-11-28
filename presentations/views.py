@@ -87,6 +87,7 @@ def user_dashboard(request):
     return render(request, 'dashboard.html', {'presentations': presentations})
 
 
+@login_required(login_url='login')
 def viewer(request):
     return render(request, 'presentations.html')
 
