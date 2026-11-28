@@ -1,0 +1,57 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selah | Create your account</title>
+  <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body>
+  <main class="auth-container">
+    <section class="auth-brand">
+      <a href="/" class="brand-logo">SELAH<span>.</span></a>
+      <div class="brand-content">
+        <p class="eyebrow">WORSHIP PRESENTATION, REIMAGINED</p>
+        <h1>Make every<br>moment <span>meaningful.</span></h1>
+        <p class="brand-description">Create beautiful worship presentations. Focus on the message. Let Selah handle the slides.</p>
+      </div>
+      <div class="brand-footer"><span>SELAH</span><span>EST. 2026</span></div>
+    </section>
+
+    <section class="auth-section">
+      <div class="auth-card">
+        <div class="mobile-brand"><a href="/" class="brand-logo">SELAH<span>.</span></a></div>
+        <div class="auth-heading">
+          <p class="eyebrow">YOUR WORKSPACE AWAITS</p>
+          <h2>Create your account.</h2>
+          <p>Set up your Selah workspace.</p>
+        </div>
+        {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+        <form class="auth-form" method="post" action="{% url 'signup' %}">
+          {% csrf_token %}
+          <div class="form-group">
+            <label for="signup-name">Full name</label>
+            <input type="text" id="signup-name" name="full_name" placeholder="Your name" value="{{ full_name|default:'' }}" autocomplete="name" required>
+          </div>
+          <div class="form-group">
+            <label for="signup-email">Email address</label>
+            <input type="email" id="signup-email" name="email" placeholder="you@example.com" value="{{ email|default:'' }}" autocomplete="email" required>
+          </div>
+          <div class="form-group">
+            <label for="signup-password">Password</label>
+            <input type="password" id="signup-password" name="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" required>
+          </div>
+          <div class="form-group">
+            <label for="signup-confirm">Confirm password</label>
+            <input type="password" id="signup-confirm" name="confirm_password" placeholder="Enter your password again" autocomplete="new-password" minlength="8" required>
+          </div>
+          <button type="submit" class="submit-button">Create account <span>→</span></button>
+        </form>
+        <div class="auth-switch">Already have an account? <a href="{% url 'login' %}">Sign in</a></div>
+        <div class="auth-bottom"><span>© 2026 Selah</span><span>Built for worship.</span></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

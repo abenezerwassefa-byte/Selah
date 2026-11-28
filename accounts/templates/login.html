@@ -53,10 +53,12 @@
                     </p>
                 </div>
 
+                {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+
 
                 <!-- SIGN IN FORM -->
 
-                <form id="signin-form" class="auth-form" method="POST">
+                <form id="signin-form" class="auth-form" method="POST" action="{% url 'login' %}">
 
                     {% csrf_token %}
 
@@ -95,7 +97,7 @@
 
                 <!-- SIGN UP FORM -->
 
-                <form id="signup-form" class="auth-form hidden" method="POST">
+                <form id="signup-form" class="auth-form hidden" method="POST" action="{% url 'signup' %}">
 
                     {% csrf_token %}
 

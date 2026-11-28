@@ -1,0 +1,25 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Selah | Account settings</title><link rel="stylesheet" href="{% static 'css/login.css' %}"></head>
+<body>
+<main class="auth-container">
+  <section class="auth-brand"><a href="{% url 'user_dashboard' %}" class="brand-logo">SELAH<span>.</span></a><div class="brand-content"><p class="eyebrow">YOUR WORKSPACE</p><h1>Your account,<br><span>your space.</span></h1><p class="brand-description">Manage the details and password for your personal Selah account.</p></div><div class="brand-footer"><span>SELAH</span><span>ACCOUNT SETTINGS</span></div></section>
+  <section class="auth-section"><div class="auth-card">
+    <div class="mobile-brand"><a href="{% url 'user_dashboard' %}" class="brand-logo">SELAH<span>.</span></a></div>
+    <div class="auth-heading"><p class="eyebrow">ACCOUNT SETTINGS</p><h2>Your details.</h2><p>Update your profile and sign-in details.</p></div>
+    {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}{% if saved %}<p class="settings-saved" role="status">Your account details have been saved.</p>{% endif %}
+    <form class="auth-form" method="post">
+      {% csrf_token %}
+      <div class="form-group"><label for="full-name">Full name</label><input id="full-name" name="full_name" value="{{ request.user.get_full_name }}" autocomplete="name" required></div>
+      <div class="form-group"><label for="email">Email address</label><input id="email" type="email" name="email" value="{{ request.user.email }}" autocomplete="email" required></div>
+      <p class="settings-section-label">Change password <span>OPTIONAL</span></p>
+      <div class="form-group"><label for="current-password">Current password</label><input id="current-password" type="password" name="current_password" autocomplete="current-password"></div>
+      <div class="form-group"><label for="new-password">New password</label><input id="new-password" type="password" name="new_password" autocomplete="new-password" minlength="8"></div>
+      <button type="submit" class="submit-button">Save account settings <span>→</span></button>
+    </form>
+    <div class="auth-switch"><a href="{% url 'user_dashboard' %}">← Back to your workspace</a></div>
+  </div></section>
+</main>
+</body>
+</html>

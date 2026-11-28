@@ -536,8 +536,8 @@
         </div>
 
         <div class="nav-actions">
-            <a href="/accounts/login/" class="login-link">Sign In</a>
-            <a href="/accounts/register/" class="signup-button">Sign Up</a>
+            <a href="{% url 'login' %}" class="login-link">Sign In</a>
+            <a href="{% url 'signup' %}" class="signup-button">Sign Up</a>
         </div>
     </nav>
 
@@ -563,7 +563,7 @@
             </p>
 
             <div class="hero-buttons">
-                <a href="/accounts/register/" class="primary-button">
+                <a href="{% url 'signup' %}" class="primary-button">
                     Get Started &nbsp; →
                 </a>
 
@@ -765,7 +765,7 @@
                 Start preparing your worship presentations with Selah.
             </p>
 
-            <a href="/accounts/register/" class="primary-button">
+            <a href="{% url 'signup' %}" class="primary-button">
                 Create Your Account &nbsp; →
             </a>
 
