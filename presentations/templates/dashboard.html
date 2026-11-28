@@ -1,19 +1,25 @@
 {% load static %}
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Selah | Your workspace</title><link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
 </head>
+
 <body>
+
 <div class="dashboard-container">
+
   <aside class="sidebar">
     <div class="sidebar-header"><a href="{% url 'user_dashboard' %}" class="logo">SELAH<span>.</span></a><span style="color:var(--muted);font-size:10px">✳</span></div>
+    
     <nav class="sidebar-navigation">
       <a href="{% url 'user_dashboard' %}" class="nav-item active"><span class="nav-icon">⌂</span>Workspace</a>
       <a href="{% url 'index' %}" class="nav-item"><span class="nav-icon">＋</span>New presentation</a>
       <a href="#previous-presentations" class="nav-item previous-link"><span class="nav-icon">▤</span>Previous presentations</a>
     </nav>
+    
     <div class="sidebar-bottom">
       <div class="upgrade-card"><div><h4>Make worship meaningful.</h4><p>Create your next presentation.</p></div><a href="{% url 'index' %}" class="upgrade-link">→</a></div>
       <details class="profile-menu-wrap">
@@ -21,6 +27,7 @@
         <div class="profile-dropdown"><div class="account-email">{{ request.user.email }}</div><a href="{% url 'account_settings' %}">Account settings</a><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Sign out</button></form></div>
       </details>
     </div>
+  
   </aside>
 
   <main class="main-content">
@@ -35,8 +42,10 @@
     </section>
 
     <section class="previous-section" id="previous-presentations">
+      
       <div class="previous-heading"><div><h2>Previous presentations</h2><p>Your saved lyric decks, ready whenever you need them.</p></div><span class="slide-count">{{ presentations|length }} SAVED</span></div>
       {% if presentations %}
+
       <div class="project-grid">
         {% for item in presentations %}
         <a class="project-card saved-card" href="{% url 'presentation_view' item.pk %}">
@@ -53,6 +62,8 @@
     </section>
     <footer class="dashboard-footer"><span>SELAH © 2026</span><span>Built for worship.</span></footer>
   </main>
+
 </div>
+
 </body>
 </html>
