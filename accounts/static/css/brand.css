@@ -1,0 +1,4 @@
+.selah-logo{display:inline-flex;align-items:center;gap:9px;color:#20221f;font-family:Manrope,'DM Sans',sans-serif;font-size:19px;font-weight:800;letter-spacing:-1.1px;line-height:1;text-decoration:none;white-space:nowrap}
+.selah-logo-mark{width:29px;height:29px;display:grid;place-items:center;border-radius:50%;background:#dfe7dc;color:#536b58;font-family:Georgia,serif;font-size:19px;font-style:italic;font-weight:400;letter-spacing:0}
+.selah-logo-word{color:inherit}.selah-logo-dot{color:#78907a}
+.selah-logo--inverse{color:#fff}.selah-logo--inverse .selah-logo-mark{background:#ffffff20;color:#d4e0d0}.selah-logo--inverse .selah-logo-dot{color:#b7c7b2}

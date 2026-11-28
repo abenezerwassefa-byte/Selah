@@ -10,6 +10,7 @@
     <title>Selah | {{ presentation.title|default:'Presentation' }}</title>
 
     <link rel="stylesheet" href="{% static 'css/viewer.css' %}?v=2">
+    <link rel="stylesheet" href="{% static 'css/brand.css' %}">
 </head>
 
 <body>
@@ -22,7 +23,7 @@
         <!-- Presentation Header -->
         <header class="presentation-header">
             <div class="brand">
-                <span class="brand-name">SELAH</span>
+                <a class="selah-logo selah-logo--inverse" href="{% url 'user_dashboard' %}" aria-label="Selah workspace"><span class="selah-logo-mark">s</span><span class="selah-logo-word">selah<span class="selah-logo-dot">.</span></span></a>
                 <span class="brand-divider">/</span>
                 <span class="presentation-label">PRESENTATION</span>
             </div>

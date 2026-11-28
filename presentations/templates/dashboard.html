@@ -4,7 +4,7 @@
 
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Selah | Your workspace</title><link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+  <title>Selah | Your workspace</title><link rel="stylesheet" href="{% static 'css/dashboard.css' %}"><link rel="stylesheet" href="{% static 'css/brand.css' %}">
 </head>
 
 <body>
@@ -12,7 +12,7 @@
 <div class="dashboard-container">
 
   <aside class="sidebar">
-    <div class="sidebar-header"><a href="{% url 'user_dashboard' %}" class="logo">SELAH<span>.</span></a><span style="color:var(--muted);font-size:10px">✳</span></div>
+    <div class="sidebar-header"><a href="{% url 'user_dashboard' %}" class="selah-logo" aria-label="Selah workspace"><span class="selah-logo-mark">s</span><span class="selah-logo-word">selah<span class="selah-logo-dot">.</span></span></a><span class="sidebar-sparkle">✳</span></div>
     
     <nav class="sidebar-navigation">
       <a href="{% url 'user_dashboard' %}" class="nav-item active"><span class="nav-icon">⌂</span>Workspace</a>
@@ -23,7 +23,7 @@
     <div class="sidebar-bottom">
       <div class="upgrade-card"><div><h4>Make worship meaningful.</h4><p>Create your next presentation.</p></div><a href="{% url 'index' %}" class="upgrade-link">→</a></div>
       <details class="profile-menu-wrap">
-        <summary class="profile-trigger"><span class="profile-avatar">{{ request.user.first_name|default:request.user.email|slice:':1'|upper }}</span><span class="profile-information"><span style="display:block;font-size:11px;font-weight:600">{{ request.user.get_full_name|default:request.user.email }}</span><span style="display:block;margin-top:4px;color:var(--text-secondary);font-size:10px">Personal workspace</span></span><span class="profile-menu">⋮</span></summary>
+        <summary class="profile-trigger"><span class="profile-avatar">{{ request.user.first_name|default:request.user.email|slice:':1'|upper }}</span><span class="profile-information"><span class="profile-name">{{ request.user.get_full_name|default:request.user.email }}</span><span class="profile-workspace">Personal workspace</span></span><span class="profile-menu">⋮</span></summary>
         <div class="profile-dropdown"><div class="account-email">{{ request.user.email }}</div><a href="{% url 'account_settings' %}">Account settings</a><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Sign out</button></form></div>
       </details>
     </div>
@@ -48,12 +48,27 @@
 
       <div class="project-grid">
         {% for item in presentations %}
-        <a class="project-card saved-card" href="{% url 'presentation_view' item.pk %}">
-          <div class="project-preview preview-black" style="background-color:{{ item.background }};">
-            <span class="preview-label">SELAH</span><div class="preview-content"><h3>{{ item.slides.0|default:item.title|linebreaksbr }}</h3></div><span class="slide-count">{{ item.slides|length }} SLIDES</span>
+        <article class="project-card saved-card">
+          <a class="project-open" href="{% url 'presentation_view' item.pk %}" aria-label="Open {{ item.title }}">
+            <div class="project-preview preview-black" style="background-color:{{ item.background }};{% if item.background_image %}background-image:linear-gradient(#0002,#0002),url('{{ item.background_image }}');{% endif %}">
+              <span class="preview-label">SELAH</span><div class="preview-content"><h3>{{ item.slides.0|default:item.title|linebreaksbr }}</h3></div><span class="slide-count">{{ item.slides|length }} SLIDES</span>
+            </div>
+          </a>
+          <div class="project-information"><a class="project-title" href="{% url 'presentation_view' item.pk %}"><h3>{{ item.title }}</h3><p>{{ item.created_at|date:'M j, Y' }}</p></a>
+            <details class="presentation-menu">
+              <summary aria-label="Actions for {{ item.title }}">&#8942;</summary>
+              <div class="presentation-menu-options"><a href="{% url 'edit_presentation' item.pk %}">Edit</a><button type="button" data-delete-target="delete-presentation-{{ item.pk }}">Delete</button></div>
+            </details>
           </div>
-          <div class="project-information"><div><h3>{{ item.title }}</h3><p>{{ item.created_at|date:'M j, Y' }}</p></div><span class="template-arrow">↗</span></div>
-        </a>
+          <dialog class="confirm-dialog" id="delete-presentation-{{ item.pk }}" aria-labelledby="delete-title-{{ item.pk }}">
+            <form method="post" action="{% url 'delete_presentation' item.pk %}">
+              {% csrf_token %}
+              <h2 id="delete-title-{{ item.pk }}">Are you sure?</h2>
+              <p>This action cannot be reversed.</p>
+              <div class="confirm-actions"><button type="button" class="cancel-delete">Cancel</button><button type="submit" class="confirm-delete">Yes</button></div>
+            </form>
+          </dialog>
+        </article>
         {% endfor %}
       </div>
       {% else %}
@@ -64,6 +79,21 @@
   </main>
 
 </div>
+
+<script>
+  document.addEventListener('click', function (event) {
+    const deleteButton = event.target.closest('[data-delete-target]');
+    if (deleteButton) {
+      const menu = deleteButton.closest('details');
+      const dialog = document.getElementById(deleteButton.dataset.deleteTarget);
+      if (menu) menu.open = false;
+      if (dialog) dialog.showModal();
+      return;
+    }
+    const cancelButton = event.target.closest('.cancel-delete');
+    if (cancelButton) cancelButton.closest('dialog').close();
+  });
+</script>
 
 </body>
 </html>

@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -533,7 +534,41 @@
         }
 
         body { background: var(--background); color: var(--white); }
-        .hero::before { background: rgba(120, 144, 122, .13); }
+        .hero {
+            isolation: isolate;
+            z-index: 1;
+            overflow: visible;
+        }
+        .hero::before {
+            content: "";
+            position: absolute;
+            z-index: 0;
+            pointer-events: none;
+            background-color: transparent;
+            border-radius: 0;
+            top: -10%;
+            left: -10%;
+            width: 120%;
+            height: calc(100% + 300px);
+            background-image:
+                radial-gradient(ellipse at center, rgba(120, 144, 122, .18) 0%, rgba(145, 166, 139, .10) 40%, rgba(169, 187, 158, .04) 68%, transparent 100%),
+                radial-gradient(ellipse at center, rgba(129, 153, 125, .11) 0%, rgba(169, 187, 158, .05) 50%, transparent 100%);
+            background-size: 145% 105%, 170% 120%;
+            background-position: 45% 18%, 5% 92%;
+            filter: blur(28px);
+            -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 48%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 0%, #000 48%, transparent 100%);
+            animation: sageBackgroundDrift 20s ease-in-out infinite alternate;
+        }
+        .hero > * { position: relative; z-index: 1; }
+        @keyframes sageBackgroundDrift {
+            0% { background-position: 38% 12%, 5% 94%; }
+            50% { background-position: 61% 34%, 88% 61%; }
+            100% { background-position: 48% 17%, 97% 89%; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hero::before { animation: none; }
+        }
         .eyebrow { border-color: #78907a40; color: #627b66; }
         .eyebrow::before { background: #78907a; }
         .hero h1, .section-heading h2, .cta h2 { font-family: Manrope, 'DM Sans', sans-serif; color: var(--white); }
@@ -546,7 +581,7 @@
         .dot { background: #d2d2ca; }
         .preview-content { background: radial-gradient(ellipse at center, #303b32 0%, #171a18 70%); }
         .preview-content small { color: #b7c7b2; }
-        .preview-content h2 { font-family: Georgia, serif; }
+        .preview-content h2 { color: #f7f6f2; font-family: Georgia, serif; }
         .preview-content p { color: #c1c8bd; }
         .features { background: #eeede8; }
         .feature-card { background: #fbfaf8; border-color: #e4e3dc; }
@@ -558,6 +593,7 @@
         .hero-description, .section-heading p, .feature-card p, .step p, .cta p { color: #777970; }
         .hero-note, footer p { color: #92948c; }
     </style>
+    <link rel="stylesheet" href="{% static 'css/brand.css' %}">
 </head>
 
 <body>
@@ -565,7 +601,7 @@
     <!-- NAVIGATION -->
 
     <nav>
-        <a href="/" class="logo">SELA<span>H</span></a>
+        <a href="/" class="selah-logo" aria-label="Selah home"><span class="selah-logo-mark">s</span><span class="selah-logo-word">selah<span class="selah-logo-dot">.</span></span></a>
 
         <div class="nav-links">
             <a href="#features">Features</a>
@@ -816,7 +852,7 @@
 
     <footer>
 
-        <a href="/" class="footer-brand">SELA<span>H</span></a>
+        <a href="/" class="selah-logo" aria-label="Selah home"><span class="selah-logo-mark">s</span><span class="selah-logo-word">selah<span class="selah-logo-dot">.</span></span></a>
 
         <p>© 2026 Selah. Built for worship.</p>
 

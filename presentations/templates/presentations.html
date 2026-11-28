@@ -10,25 +10,26 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'css/presentations.css' %}">
-  <style>.title-box input{width:100%;height:42px;padding:0 14px;border:0;outline:0;background:transparent;color:#373a35;font:12px 'DM Sans',sans-serif}.title-box input::placeholder{color:#b2b3ae}.lyrics-heading{margin-top:17px}</style>
+  <link rel="stylesheet" href="{% static 'css/brand.css' %}">
+  <style>.title-box input{width:100%;height:42px;padding:0 14px;border:0;outline:0;background:transparent;color:#373a35;font:12px 'DM Sans',sans-serif}.title-box input::placeholder{color:#b2b3ae}.lyrics-heading{margin-top:17px}.screen-brand.selah-logo{gap:4px;font-size:9px;letter-spacing:-.3px}.screen-brand .selah-logo-mark{width:14px;height:14px;font-size:10px}</style>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="/" aria-label="Selah home"><span class="brand-mark">s</span><span>selah<span class="brand-dot">.</span></span></a>
+    <a class="selah-logo" href="{% url 'user_dashboard' %}" aria-label="Selah workspace"><span class="selah-logo-mark">s</span><span class="selah-logo-word">selah<span class="selah-logo-dot">.</span></span></a>
     <div class="topbar-right"><a class="saved-state" href="{% url 'user_dashboard' %}"><i></i> Previous presentations</a><a class="avatar" href="{% url 'account_settings' %}" aria-label="Account settings">{{ request.user.first_name|default:request.user.email|slice:':1'|upper }}</a></div>
   </header>
 
   <main class="layout">
     <section class="editor">
       <div class="eyebrow"><span class="eyebrow-icon">✳</span> LYRIC PRESENTATION BUILDER</div>
-      <h1>Make room for<br><em>every voice.</em></h1>
+      <h1>{% if edit_mode %}Refine your<br><em>presentation.</em>{% else %}Make room for<br><em>every voice.</em>{% endif %}</h1>
       <p class="lede">Turn your song lyrics into a clear, beautiful presentation—ready for the room.</p>
 
       {% if error %}<div class="error-message" role="alert">{{ error }}</div>{% endif %}
-      <form method="post" action="{% url 'generate_presentation' %}" enctype="multipart/form-data" id="song-form">
+      <form method="post" action="{% if edit_mode %}{% url 'edit_presentation' presentation.pk %}{% else %}{% url 'generate_presentation' %}{% endif %}" enctype="multipart/form-data" id="song-form">
         {% csrf_token %}
         <div class="field-heading"><label for="presentation-title">Presentation name</label><span class="optional">OPTIONAL</span></div>
-        <div class="lyrics-box title-box"><input type="text" id="presentation-title" name="title" placeholder="e.g. Sunday morning worship" maxlength="200"></div>
+        <div class="lyrics-box title-box"><input type="text" id="presentation-title" name="title" value="{{ title }}" placeholder="e.g. Sunday morning worship" maxlength="200"></div>
         <div class="field-heading lyrics-heading"><label for="lyrics">Your lyrics</label><span class="optional">PASTE OR TYPE</span></div>
         <div class="lyrics-box">
           <textarea id="lyrics" name="lyrics" placeholder="Paste your song lyrics here…&#10;&#10;Amazing grace, how sweet the sound&#10;That saved a wretch like me&#10;I once was lost, but now am found&#10;Was blind, but now I see" required>{{ lyrics|default:'' }}</textarea>
@@ -37,21 +38,21 @@
 
         <div class="settings-title"><div><h2>Make it yours</h2><p>A few thoughtful touches for your screen.</p></div><span class="sliders-icon">☷</span></div>
         <div class="settings-grid">
-          <div class="setting"><label for="background">Background color</label><div class="color-control"><input type="color" id="background" name="background" value="#171a18"><span id="background-value">#171A18</span></div></div>
-          <div class="setting"><label for="text-color">Text color</label><div class="color-control"><input type="color" id="text-color" name="text_color" value="#ffffff"><span id="text-color-value">#FFFFFF</span></div></div>
-          <div class="setting"><label for="font">Typeface</label><select name="font" id="font"><option value="Manrope">Manrope</option><option value="Arial">Arial</option><option value="Georgia">Georgia</option><option value="Verdana">Verdana</option><option value="Trebuchet MS">Trebuchet MS</option></select></div>
-          <div class="setting"><label for="font-size">Font size <span id="font-size-value">42</span><span class="unit">px</span></label><input class="range" type="range" name="font_size" id="font-size" min="24" max="72" value="42"></div>
-          <div class="setting opacity-setting"><label for="font-opacity">Text transparency <span id="opacity-value">100%</span></label><input class="range" type="range" name="font_opacity" id="font-opacity" min="20" max="100" value="100"></div>
-          <div class="setting"><label for="background-image">Background image <span class="unit">OPTIONAL</span></label><label class="upload-control" for="background-image"><span>＋</span><span id="upload-label">Choose an image</span><input type="file" name="background_image" id="background-image" accept="image/png,image/jpeg,image/webp"></label></div>
+          <div class="setting"><label for="background">Background color</label><div class="color-control"><input type="color" id="background" name="background" value="{{ background|default:'#171a18' }}"><span id="background-value">{{ background|default:'#171a18'|upper }}</span></div></div>
+          <div class="setting"><label for="text-color">Text color</label><div class="color-control"><input type="color" id="text-color" name="text_color" value="{{ text_color|default:'#ffffff' }}"><span id="text-color-value">{{ text_color|default:'#ffffff'|upper }}</span></div></div>
+          <div class="setting"><label for="font">Typeface</label><select name="font" id="font"><option value="Manrope" {% if font == 'Manrope' %}selected{% endif %}>Manrope</option><option value="Arial" {% if font == 'Arial' %}selected{% endif %}>Arial</option><option value="Georgia" {% if font == 'Georgia' %}selected{% endif %}>Georgia</option><option value="Verdana" {% if font == 'Verdana' %}selected{% endif %}>Verdana</option><option value="Trebuchet MS" {% if font == 'Trebuchet MS' %}selected{% endif %}>Trebuchet MS</option></select></div>
+          <div class="setting"><label for="font-size">Font size <span id="font-size-value">{{ font_size|default:42 }}</span><span class="unit">px</span></label><input class="range" type="range" name="font_size" id="font-size" min="24" max="72" value="{{ font_size|default:42 }}"></div>
+          <div class="setting opacity-setting"><label for="font-opacity">Text transparency <span id="opacity-value">{{ font_opacity|default:100 }}%</span></label><input class="range" type="range" name="font_opacity" id="font-opacity" min="20" max="100" value="{{ font_opacity|default:100 }}"></div>
+          <div class="setting"><label for="background-image">Background image <span class="unit">OPTIONAL</span></label><label class="upload-control" for="background-image"><span>＋</span><span id="upload-label">{% if background_image %}Replace current image{% else %}Choose an image{% endif %}</span><input type="file" name="background_image" id="background-image" accept="image/png,image/jpeg,image/webp"></label></div>
         </div>
-        <button class="create-button" type="submit"><span class="button-sparkle">✦</span> Create presentation <span class="button-arrow">↗</span></button>
-        <p class="privacy-note"><span>◌</span> Saved privately to your account.</p>
+        <button class="create-button" type="submit"><span class="button-sparkle">✦</span> {% if edit_mode %}Save changes{% else %}Create presentation{% endif %} <span class="button-arrow">↗</span></button>
+        <p class="privacy-note"><span>◌</span> {% if edit_mode %}Updates stay private to your account.{% else %}Saved privately to your account.{% endif %}</p>
       </form>
     </section>
 
     <aside class="preview-column">
       <div class="preview-heading"><div><span class="preview-label">LIVE PREVIEW</span><span class="preview-caption">Your slides, as they’ll appear</span></div><span class="live-pill"><i></i> LIVE</span></div>
-      <div class="screen-shell"><div class="screen" id="preview-screen"><div class="screen-top"><span class="screen-brand">SELAH<span>.</span></span><span class="screen-mark">✳</span></div><div class="screen-lyrics" id="preview-lyrics"><span>Amazing grace, how sweet the sound</span><span>That saved a wretch like me</span></div><div class="screen-bottom"><span id="preview-count">01 / 02</span><span>WORSHIP PRESENTATION</span></div></div></div>
+      <div class="screen-shell"><div class="screen" id="preview-screen" data-background-image="{{ background_image }}"><div class="screen-top"><span class="selah-logo selah-logo--inverse screen-brand"><span class="selah-logo-mark">s</span><span class="selah-logo-word">selah<span class="selah-logo-dot">.</span></span></span><span class="screen-mark">✳</span></div><div class="screen-lyrics" id="preview-lyrics"><span>Amazing grace, how sweet the sound</span><span>That saved a wretch like me</span></div><div class="screen-bottom"><span id="preview-count">01 / 02</span><span>WORSHIP PRESENTATION</span></div></div></div>
       <div class="preview-controls"><span class="preview-note"><span>✦</span> A little more room to sing.</span><span class="keyboard-hint">← <b>→</b></span></div>
       <div class="how-card"><span class="how-icon">✳</span><div><strong>Thoughtfully arranged</strong><p>Each slide holds two lyric lines. Blank lines mark a new verse.</p></div><span class="how-arrow">↗</span></div>
       <div class="footnote">MADE WITH CARE, FOR THE MOMENTS THAT MATTER.</div>

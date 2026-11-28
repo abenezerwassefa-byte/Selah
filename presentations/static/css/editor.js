@@ -58,3 +58,12 @@ document.addEventListener('keydown', event => {
   if (event.key === 'ArrowLeft') { activeSlide = Math.max(0, activeSlide - 1); renderSlide(); }
 });
 updateLyrics(); updateColors();
+document.getElementById('preview-lyrics').style.fontFamily = `'${font.value}', sans-serif`;
+document.getElementById('preview-lyrics').style.fontSize = `clamp(14px, ${Number(fontSize.value) / 2.2}px, 28px)`;
+document.getElementById('preview-lyrics').style.opacity = Number(opacity.value) / 100;
+document.getElementById('font-size-value').textContent = fontSize.value;
+document.getElementById('opacity-value').textContent = `${opacity.value}%`;
+const existingBackgroundImage = document.getElementById('preview-screen').dataset.backgroundImage;
+if (existingBackgroundImage) {
+  document.getElementById('preview-screen').style.backgroundImage = `linear-gradient(#0002,#0002),url("${existingBackgroundImage}")`;
+}
