@@ -123,6 +123,10 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
+# Background artwork is uploaded with the lyric form. Allow the view's 5 MB
+# per-image limit plus multipart form overhead.
+DATA_UPLOAD_MAX_MEMORY_SIZE = 7 * 1024 * 1024
+
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration

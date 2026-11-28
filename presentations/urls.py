@@ -5,6 +5,7 @@ urlpatterns = [
     path('', views.index, name='index'),
     path('generate/', views.generate_presentation, name='generate_presentation'),
     path('dashboard/', views.user_dashboard, name='user_dashboard'),
+    path('presentations/<int:presentation_id>/', views.presentation_view, name='presentation_view'),
     path('viewer/', views.viewer, name='viewer'),
 
 ]

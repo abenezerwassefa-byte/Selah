@@ -1,7 +1,10 @@
 from django.db import models
+from django.conf import settings
 
 
 class Presentation(models.Model):
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
+                              related_name='presentations', null=True, blank=True)
     title = models.CharField(max_length=200, default="Untitled Presentation")
     lyrics = models.TextField()
 
@@ -13,6 +16,8 @@ class Presentation(models.Model):
     font_size = models.PositiveIntegerField(default=36)
     background = models.CharField(max_length=30, default="black")
     text_color = models.CharField(max_length=30, default="white")
+    font_opacity = models.PositiveSmallIntegerField(default=100)
+    background_image = models.TextField(blank=True, default='')
 
     # Timestamps
     created_at = models.DateField(auto_now_add=True)
