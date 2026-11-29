@@ -101,4 +101,4 @@ The current `accounts` and `presentations` test modules do not yet contain test 
 
 ## Production status
 
-The current settings are intended for local development. Before deploying, configure a production `SECRET_KEY`, `DEBUG=False`, and a non-empty `ALLOWED_HOSTS`; configure `STATIC_ROOT` and a production static-file server; and enforce HTTPS for sign-in and session cookies. These settings are not yet wired for a hosting provider.
+For Render, set the build command to `pip install -r requirements.txt && python manage.py collectstatic --noinput` and the start command to `gunicorn config.wsgi:application`. WhiteNoise serves the collected files from `STATIC_ROOT`. Also set a production `SECRET_KEY`, `DEBUG=False`, and a non-empty `ALLOWED_HOSTS`, and enforce HTTPS for sign-in and session cookies.
