@@ -17,7 +17,12 @@
 <body>
 
     <main class="presentation-container"
-      style="--slide-font: '{{ font|default:'Manrope' }}'; --slide-font-size: {{ font_size|default:42 }}px; --slide-background: {{ background|default:'#171a18' }}; --slide-text-color: {{ text_color|default:'#ffffff' }}; --slide-text-opacity: {{ font_opacity|default:1 }}; {% if background_image %}background-image: linear-gradient(#0002,#0002),url({{ background_image }});{% endif %}">
+      data-slide-font="{{ font|default:'Manrope' }}"
+      data-slide-font-size="{{ font_size|default:42 }}"
+      data-slide-background="{{ background|default:'#171a18' }}"
+      data-slide-text-color="{{ text_color|default:'#ffffff' }}"
+      data-slide-text-opacity="{{ font_opacity|default:1 }}"
+      data-background-image="{{ background_image|default:'' }}">
 
         <button id="fullscreenBtn" class="fullscreen-btn" type="button" aria-label="Enter fullscreen">Fullscreen</button>
 
@@ -83,7 +88,7 @@
 
     </main>
 
-    <script src="{% static 'css/viewer.js' %}?v=3"></script>
+    <script src="{% static 'css/viewer.js' %}?v=4"></script>
 
 </body>
 </html>
