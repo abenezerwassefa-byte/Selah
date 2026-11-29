@@ -256,12 +256,7 @@ body {
 }
 
 .presentation-container:fullscreen .fullscreen-btn {
-    position: fixed;
-    top: 18px;
-    right: 24px;
-    border-color: #ffffff35;
-    background: #0005;
-    color: #fff;
+    display: none;
 }
 
 

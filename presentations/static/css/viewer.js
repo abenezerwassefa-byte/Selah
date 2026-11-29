@@ -119,6 +119,12 @@ document.addEventListener("keydown", (event) => {
 
     }
 
+    else if (event.key === "Escape" && document.fullscreenElement === presentationContainer) {
+
+        document.exitFullscreen();
+
+    }
+
 });
 
 
@@ -146,10 +152,9 @@ function toggleFullscreen() {
 fullscreenBtn.addEventListener("click", toggleFullscreen);
 
 function updateFullscreenButton() {
-    const isFullscreen = document.fullscreenElement === presentationContainer;
-    fullscreenBtn.textContent = isFullscreen ? "Exit fullscreen (Esc)" : "Fullscreen";
-    fullscreenBtn.setAttribute("aria-label", isFullscreen ? "Exit fullscreen" : "Enter fullscreen");
-    fullscreenBtn.title = isFullscreen ? "Exit fullscreen (Esc)" : "Enter fullscreen";
+    fullscreenBtn.textContent = "Fullscreen";
+    fullscreenBtn.setAttribute("aria-label", "Enter fullscreen");
+    fullscreenBtn.title = "Enter fullscreen";
 }
 
 document.addEventListener("fullscreenchange", updateFullscreenButton);
