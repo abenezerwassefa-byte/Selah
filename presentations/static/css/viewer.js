@@ -12,6 +12,19 @@ const presentationContainer = document.querySelector(".presentation-container");
 const currentSlideDisplay = document.getElementById("currentSlide");
 const totalSlidesDisplay = document.getElementById("totalSlides");
 
+presentationContainer.style.setProperty("--slide-font", presentationContainer.dataset.slideFont);
+presentationContainer.style.setProperty("--slide-font-size", `${presentationContainer.dataset.slideFontSize}px`);
+presentationContainer.style.setProperty("--slide-background", presentationContainer.dataset.slideBackground);
+presentationContainer.style.setProperty("--slide-text-color", presentationContainer.dataset.slideTextColor);
+presentationContainer.style.setProperty("--slide-text-opacity", presentationContainer.dataset.slideTextOpacity);
+
+if (presentationContainer.dataset.backgroundImage) {
+    presentationContainer.style.setProperty(
+        "--slide-image",
+        `url("${presentationContainer.dataset.backgroundImage}")`
+    );
+}
+
 let currentSlide = 0;
 
 const totalSlides = slides.length;
