@@ -3,8 +3,8 @@
 <html lang="en">
 
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/svg+xml" sizes="any" href="{% static 'favicon.svg' %}">
-  <title>Selah | Your workspace</title><link rel="stylesheet" href="{% static 'css/dashboard.css' %}"><link rel="stylesheet" href="{% static 'css/brand.css' %}">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/png" href="{% static 'selah-mark.png' %}">
+  <title>Selah | Your workspace</title><link rel="stylesheet" href="{% static 'css/dashboard.css' %}?v=studio-5"><link rel="stylesheet" href="{% static 'css/brand.css' %}?v=studio-3">
 </head>
 
 <body>
@@ -12,16 +12,15 @@
 <div class="dashboard-container">
 
   <aside class="sidebar">
-    <div class="sidebar-header"><a href="{% url 'user_dashboard' %}" class="selah-logo" aria-label="Selah workspace"><span class="selah-logo-mark">s</span><span class="selah-logo-word">selah<span class="selah-logo-dot">.</span></span></a><span class="sidebar-sparkle">✳</span></div>
+    <div class="sidebar-header"><button class="selah-nav-trigger" type="button" aria-label="Expand navigation" aria-expanded="false"><img class="selah-logo-image selah-logo-full" src="{% static 'selah-logo.png' %}" alt="Selah"><img class="selah-logo-image selah-logo-emblem" src="{% static 'selah-mark.png' %}" alt=""></button></div>
     
     <nav class="sidebar-navigation">
       <a href="{% url 'user_dashboard' %}" class="nav-item active"><span class="nav-icon">⌂</span>Workspace</a>
-      <a href="{% url 'index' %}" class="nav-item"><span class="nav-icon">＋</span>New presentation</a>
+      <a href="{% url 'user_dashboard' %}#start-chat" class="nav-item new-chat-link" aria-label="Create a presentation"><span class="nav-icon">＋</span>Create presentation</a>
       <a href="#previous-presentations" class="nav-item previous-link"><span class="nav-icon">▤</span>Previous presentations</a>
     </nav>
     
     <div class="sidebar-bottom">
-      <div class="upgrade-card"><div><h4>Make worship meaningful.</h4><p>Create your next presentation.</p></div><a href="{% url 'index' %}" class="upgrade-link">→</a></div>
       <details class="profile-menu-wrap">
         <summary class="profile-trigger"><span class="profile-avatar">{{ request.user.first_name|default:request.user.email|slice:':1'|upper }}</span><span class="profile-information"><span class="profile-name">{{ request.user.get_full_name|default:request.user.email }}</span><span class="profile-workspace">Personal workspace</span></span><span class="profile-menu">⋮</span></summary>
         <div class="profile-dropdown"><div class="account-email">{{ request.user.email }}</div><a href="{% url 'account_settings' %}">Account settings</a><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Sign out</button></form></div>
@@ -31,24 +30,25 @@
   </aside>
 
   <main class="main-content">
-    <header class="top-header"><span class="workspace-label">PERSONAL WORKSPACE</span>
+    <header class="top-header"><div class="header-start"><span class="workspace-label">SELAH STUDIO <i aria-hidden="true">·</i> PERSONAL WORKSPACE</span></div>
       <div class="header-actions"><details class="profile-menu-wrap"><summary class="profile-trigger" aria-label="Open account menu"><span class="header-avatar">{{ request.user.first_name|default:request.user.email|slice:':1'|upper }}</span></summary><div class="profile-dropdown"><div class="account-email">Signed in as<br><strong>{{ request.user.email }}</strong></div><a href="{% url 'account_settings' %}">Account settings</a><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Sign out</button></form></div></details></div>
     </header>
-    <nav class="mobile-workspace-nav" aria-label="Workspace navigation">
-      <a href="{% url 'user_dashboard' %}" class="active">Workspace</a>
-      <a href="{% url 'index' %}">New presentation</a>
-      <a href="#previous-presentations">Saved</a>
-    </nav>
-    <section class="welcome-section">
-      <p class="welcome-eyebrow">YOUR WORSHIP WORKSPACE</p>
-      <h1>Welcome back<span>.</span><br>{{ request.user.first_name|default:'What are we creating today?' }}</h1>
-      <p class="welcome-description">Create, organize, and present worship lyrics with clarity and simplicity.</p>
-      <a href="{% url 'index' %}" class="create-button"><span>＋</span>Create a presentation<span class="button-arrow">→</span></a>
-    </section>
+    <div class="workspace-body">
+      <aside class="assistant-panel" aria-label="Presentation creation">
+        <div class="assistant-heading"><div><span class="assistant-kicker">SELAH STUDIO</span><h1 class="first-run-title">Welcome back, {{ request.user.first_name|default:'friend' }}.<br>What are we preparing?</h1><h1 class="assistant-title">Your chat</h1></div><span class="assistant-orb" aria-hidden="true">✳</span></div>
+        <p class="assistant-intro">Bring your content. Start with notes, lyrics, research, proposals, or ideas. AI presentation generation is planned and not available yet.</p>
+        <div class="chat-thread" aria-live="polite" aria-label="Conversation">
+          <div class="chat-message assistant-message"><span class="message-avatar"><img src="{% static 'selah-mark.png' %}" alt="Selah"></span><p>What would you like to create or adjust today?</p></div>
+        </div>
+        <div class="chat-suggestions" aria-label="Content examples"><button type="button">Business proposal</button><button type="button">Lecture notes</button><button type="button">Worship lyrics</button></div>
+        <form class="chat-composer"><label class="visually-hidden" for="assistant-message">Presentation content</label><textarea id="assistant-message" rows="1" placeholder="Paste your content, notes, lyrics, or ideas…" required></textarea><div class="composer-footer"><span>AI presentation generation is not available yet</span><button type="submit" aria-label="Generate presentation">↑</button></div></form>
+        <p class="chat-status" role="status" hidden></p>
+      </aside>
 
-    <section class="previous-section" id="previous-presentations">
+      <section class="previous-section project-workspace" id="previous-presentations">
+      <div class="studio-intro"><p>YOUR WORKSPACE</p><h1>Welcome back, {{ request.user.first_name|default:'friend' }}.<br><span>What would you like to present?</span></h1><small>Bring your content. Selah helps shape the presentation.</small></div>
       
-      <div class="previous-heading"><div><h2>Previous presentations</h2><p>Your saved lyric decks, ready whenever you need them.</p></div><span class="slide-count">{{ presentations|length }} SAVED</span></div>
+      <div class="previous-heading"><div><h2>Recent presentations</h2><p>Your saved presentations, ready to continue.</p></div><span class="slide-count">{{ presentations|length }} SAVED</span></div>
       {% if presentations %}
 
       <div class="project-grid">
@@ -77,10 +77,11 @@
         {% endfor %}
       </div>
       {% else %}
-      <div class="empty-library"><span class="empty-library-icon" aria-hidden="true">▤</span><h3>Your library starts here</h3><p>Presentations you create will be saved here for your next service.</p><a href="{% url 'index' %}">Create your first presentation <span aria-hidden="true">→</span></a></div>
+      <div class="empty-library"><span class="empty-library-icon" aria-hidden="true">▤</span><h3>Your library starts here</h3><p>Your presentations will appear here when creation is available.</p></div>
       {% endif %}
-    </section>
-    <footer class="dashboard-footer"><span>SELAH © 2026</span><span>Built for worship.</span></footer>
+      </section>
+    </div>
+    <footer class="dashboard-footer"><span>SELAH © 2026</span><span>Bring your content. Selah shapes the presentation.</span></footer>
   </main>
 
 </div>
@@ -98,6 +99,56 @@
     const cancelButton = event.target.closest('.cancel-delete');
     if (cancelButton) cancelButton.closest('dialog').close();
   });
+</script>
+<script>
+  (() => {
+    const menu = document.querySelector('.selah-nav-trigger');
+    const initialGreeting='<div class="chat-message assistant-message"><span class="message-avatar"><img src="{% static 'selah-mark.png' %}" alt="Selah"></span><p>What would you like to create or adjust today?</p></div>';
+    document.querySelector('.new-chat-link').addEventListener('click',event=>{
+      event.preventDefault();
+      document.body.classList.remove('project-started','chat-closed','nav-open');
+      if(!matchMedia('(max-width: 750px)').matches) document.body.classList.add('nav-collapsed');
+      menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Expand navigation');
+      localStorage.setItem('selah-nav-collapsed','true');
+      thread.innerHTML=initialGreeting;input.value='';input.style.height='';status.hidden=true;
+      history.replaceState(null,'',location.pathname+'#start-chat');window.scrollTo(0,0);input.focus();
+    });
+    menu.addEventListener('click', () => {
+      const mobile = matchMedia('(max-width: 750px)').matches;
+      const isExpanded=mobile?document.body.classList.contains('nav-open'):!document.body.classList.contains('nav-collapsed');
+      const expanded=!isExpanded;
+      document.body.classList.toggle(mobile?'nav-open':'nav-collapsed',mobile?expanded:!expanded);
+      if(document.body.classList.contains('project-started')) document.body.classList.toggle('chat-closed',expanded);
+      menu.setAttribute('aria-expanded',String(expanded));
+      menu.setAttribute('aria-label',expanded?'Collapse navigation':'Expand navigation');
+      if(!mobile) localStorage.setItem('selah-nav-collapsed',String(!expanded));
+    });
+    if(!matchMedia('(max-width: 750px)').matches && localStorage.getItem('selah-nav-collapsed')!=='false') document.body.classList.add('nav-collapsed');
+    document.addEventListener('click', event => {
+      if (document.body.classList.contains('nav-open') && !event.target.closest('.sidebar')) {
+        document.body.classList.remove('nav-open');
+        document.body.classList.remove('chat-closed');
+        menu.setAttribute('aria-expanded','false');
+      }
+    });
+    const form = document.querySelector('.chat-composer');
+    const input = form.querySelector('textarea');
+    const fitComposer = () => { input.style.height='auto'; input.style.height=Math.min(input.scrollHeight,144)+'px'; input.style.overflowY=input.scrollHeight>144?'auto':'hidden'; };
+    input.addEventListener('input',fitComposer);
+    const thread = document.querySelector('.chat-thread');
+    const status = document.querySelector('.chat-status');
+    const send = async value => {
+      const message = value.trim(); if (!message) return;
+      document.body.classList.add('project-started');
+      const bubble = document.createElement('div'); bubble.className='chat-message user-message';
+      const text = document.createElement('p'); text.textContent=message; bubble.append(text); thread.append(bubble); input.value='';
+      status.hidden=false;
+      status.textContent='AI presentation generation is not available yet. Your content has not been processed or saved.';
+      thread.scrollTop=thread.scrollHeight;
+    };
+    form.addEventListener('submit',event=>{event.preventDefault();send(input.value)});
+    document.querySelectorAll('.chat-suggestions button').forEach(button=>button.addEventListener('click',()=>{input.value=button.textContent;fitComposer();input.focus();}));
+  })();
 </script>
 
 </body>

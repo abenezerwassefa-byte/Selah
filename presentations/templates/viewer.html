@@ -6,7 +6,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/svg+xml" sizes="any" href="{% static 'favicon.svg' %}">
+    <link rel="icon" type="image/png" href="{% static 'selah-mark.png' %}">
 
     <title>Selah | {{ presentation.title|default:'Presentation' }}</title>
 
@@ -29,7 +29,7 @@
         <!-- Presentation Header -->
         <header class="presentation-header">
             <div class="brand">
-                <a class="selah-logo selah-logo--inverse" href="{% url 'user_dashboard' %}" aria-label="Selah workspace"><span class="selah-logo-mark">s</span><span class="selah-logo-word">selah<span class="selah-logo-dot">.</span></span></a>
+                <a class="selah-logo selah-logo--inverse" href="{% url 'user_dashboard' %}" aria-label="Selah workspace"><img class="selah-logo-image" src="{% static 'selah-logo.png' %}" alt="Selah"></a>
                 <span class="brand-divider">/</span>
                 <span class="presentation-label">PRESENTATION</span>
             </div>

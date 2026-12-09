@@ -4,9 +4,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/svg+xml" sizes="any" href="{% static 'favicon.svg' %}">
+  <link rel="icon" type="image/png" href="{% static 'selah-mark.png' %}">
   <meta name="theme-color" content="#f6f5f2">
-  <title>Selah — Create a lyric deck</title>
+  <title>Selah — Presentation editor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -16,25 +16,25 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="selah-logo" href="{% url 'user_dashboard' %}" aria-label="Selah workspace"><span class="selah-logo-mark">s</span><span class="selah-logo-word">selah<span class="selah-logo-dot">.</span></span></a>
-    <div class="topbar-right"><a class="saved-state" href="{% url 'user_dashboard' %}"><i></i> Previous presentations</a><a class="avatar" href="{% url 'account_settings' %}" aria-label="Account settings">{{ request.user.first_name|default:request.user.email|slice:':1'|upper }}</a></div>
+    <a class="selah-logo" href="{% url 'user_dashboard' %}" aria-label="Selah workspace"><img class="selah-logo-image" src="{% static 'selah-logo.png' %}" alt="Selah"></a>
+    <div class="topbar-right"><a class="saved-state" href="{% url 'user_dashboard' %}"><i></i> Workspace</a><a class="avatar" href="{% url 'account_settings' %}" aria-label="Account settings">{{ request.user.first_name|default:request.user.email|slice:':1'|upper }}</a></div>
   </header>
 
   <main class="layout">
     <section class="editor">
-      <div class="eyebrow"><span class="eyebrow-icon">✳</span> LYRIC PRESENTATION BUILDER</div>
-      <h1>{% if edit_mode %}Refine your<br><em>presentation.</em>{% else %}Make room for<br><em>every voice.</em>{% endif %}</h1>
-      <p class="lede">Turn your song lyrics into a clear, beautiful presentation—ready for the room.</p>
+      <div class="eyebrow"><span class="eyebrow-icon">✳</span> PRESENTATION EDITOR</div>
+      <h1>{% if edit_mode %}Refine your<br><em>presentation.</em>{% else %}Bring your<br><em>content.</em>{% endif %}</h1>
+      <p class="lede">Work with notes, lyrics, research, proposals, or ideas. Selah’s AI generation is planned, but not available yet.</p>
 
       {% if error %}<div class="error-message" role="alert">{{ error }}</div>{% endif %}
       <form method="post" action="{% if edit_mode %}{% url 'edit_presentation' presentation.pk %}{% else %}{% url 'generate_presentation' %}{% endif %}" enctype="multipart/form-data" id="song-form">
         {% csrf_token %}
         <div class="field-heading"><label for="presentation-title">Presentation name</label><span class="optional">OPTIONAL</span></div>
-        <div class="lyrics-box title-box"><input type="text" id="presentation-title" name="title" value="{{ title }}" placeholder="e.g. Sunday morning worship" maxlength="200"></div>
-        <div class="field-heading lyrics-heading"><label for="lyrics">Your lyrics</label><span class="optional">PASTE OR TYPE</span></div>
+        <div class="lyrics-box title-box"><input type="text" id="presentation-title" name="title" value="{{ title }}" placeholder="e.g. Quarterly business review" maxlength="200"></div>
+        <div class="field-heading lyrics-heading"><label for="lyrics">Your content</label><span class="optional">PASTE OR TYPE</span></div>
         <div class="lyrics-box">
-          <textarea id="lyrics" name="lyrics" placeholder="Paste your song lyrics here…&#10;&#10;Amazing grace, how sweet the sound&#10;That saved a wretch like me&#10;I once was lost, but now am found&#10;Was blind, but now I see" required>{{ lyrics|default:'' }}</textarea>
-          <div class="lyrics-meta"><span><span class="sparkle">✦</span> Selah arranges two lyric lines per slide</span><span id="line-count">0 lines</span></div>
+          <textarea id="lyrics" name="lyrics" placeholder="Paste your content, notes, lyrics, or ideas…" required>{{ lyrics|default:'' }}</textarea>
+          <div class="lyrics-meta"><span><span class="sparkle">✦</span> Live preview only · AI generation is not available yet</span><span id="line-count">0 lines</span></div>
         </div>
 
         <div class="settings-title"><div><h2>Make it yours</h2><p>A few thoughtful touches for your screen.</p></div><span class="sliders-icon">☷</span></div>
@@ -46,19 +46,19 @@
           <div class="setting opacity-setting"><label for="font-opacity">Text transparency <span id="opacity-value">{{ font_opacity|default:100 }}%</span></label><input class="range" type="range" name="font_opacity" id="font-opacity" min="20" max="100" value="{{ font_opacity|default:100 }}"></div>
           <div class="setting"><label for="background-image">Background image <span class="unit">OPTIONAL</span></label><label class="upload-control" for="background-image"><span>＋</span><span id="upload-label">{% if background_image %}Replace current image{% else %}Choose an image{% endif %}</span><input type="file" name="background_image" id="background-image" accept="image/png,image/jpeg,image/webp"></label></div>
         </div>
-        <button class="create-button" type="submit"><span class="button-sparkle">✦</span> {% if edit_mode %}Save changes{% else %}Create presentation{% endif %} <span class="button-arrow">↗</span></button>
-        <p class="privacy-note"><span>◌</span> {% if edit_mode %}Updates stay private to your account.{% else %}Saved privately to your account.{% endif %}</p>
+        <button class="create-button" type="submit"><span class="button-sparkle">✦</span> {% if edit_mode %}Save changes{% else %}Generate presentation{% endif %} <span class="button-arrow">↗</span></button>
+        <p class="privacy-note"><span>◌</span> {% if edit_mode %}Updates stay private to your account.{% else %}AI generation is not active; submitting will not process or save this content.{% endif %}</p>
       </form>
     </section>
 
     <aside class="preview-column">
       <div class="preview-heading"><div><span class="preview-label">LIVE PREVIEW</span><span class="preview-caption">Your slides, as they’ll appear</span></div><span class="live-pill"><i></i> LIVE</span></div>
-      <div class="screen-shell"><div class="screen" id="preview-screen" data-background-image="{{ background_image }}"><div class="screen-top"><span class="selah-logo selah-logo--inverse screen-brand"><span class="selah-logo-mark">s</span><span class="selah-logo-word">selah<span class="selah-logo-dot">.</span></span></span><span class="screen-mark">✳</span></div><div class="screen-lyrics" id="preview-lyrics"><span>Amazing grace, how sweet the sound</span><span>That saved a wretch like me</span></div><div class="screen-bottom"><span id="preview-count">01 / 02</span><span>WORSHIP PRESENTATION</span></div></div></div>
-      <div class="preview-controls"><span class="preview-note"><span>✦</span> A little more room to sing.</span><span class="keyboard-hint">← <b>→</b></span></div>
-      <div class="how-card"><span class="how-icon">✳</span><div><strong>Thoughtfully arranged</strong><p>Each slide holds two lyric lines. Blank lines mark a new verse.</p></div><span class="how-arrow">↗</span></div>
+      <div class="screen-shell"><div class="screen" id="preview-screen" data-background-image="{{ background_image }}"><div class="screen-top"><span class="screen-brand"><img src="{% static 'selah-mark.png' %}" alt="Selah"></span><span class="screen-mark">✳</span></div><div class="screen-lyrics" id="preview-lyrics"></div><div class="screen-bottom"><span id="preview-count">00 / 00</span><span>SELAH PRESENTATION</span></div></div></div>
+      <div class="preview-controls"><span class="preview-note"><span>✦</span> Live preview of your content.</span><span class="keyboard-hint">← <b>→</b></span></div>
+      <div class="how-card"><span class="how-icon">✳</span><div><strong>AI generation is planned</strong><p>This preview is not generated or saved.</p></div><span class="how-arrow">↗</span></div>
       <div class="footnote">MADE WITH CARE, FOR THE MOMENTS THAT MATTER.</div>
     </aside>
   </main>
-  <script src="{% static 'css/editor.js' %}"></script>
+  <script src="{% static 'css/editor.js' %}?v=ai-foundation-1"></script>
 </body>
 </html>
