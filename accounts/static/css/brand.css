@@ -5,3 +5,5 @@
 :where(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #78907a;outline-offset:3px}
 .selah-logo{transition:opacity .18s ease,transform .18s ease}.selah-logo:hover{opacity:.82}.selah-logo:active{transform:translateY(1px)}
 @media(prefers-reduced-motion:reduce){.selah-logo{transition:none}}
+
+.selah-logo-image{display:block;width:clamp(112px,14vw,176px);height:auto;max-height:42px;object-fit:contain}
