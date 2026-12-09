@@ -94,6 +94,10 @@ DATABASES = {
     )
 }
 
+# Optional dotted path to a provider implementing presentations.ai.PresentationGenerator.
+# Left unset until a local or hosted model adapter is intentionally configured.
+SELAH_AI_PROVIDER = os.getenv('SELAH_AI_PROVIDER', '').strip()
+
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators

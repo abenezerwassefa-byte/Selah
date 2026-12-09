@@ -4,8 +4,10 @@ import re
 from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
 from django.shortcuts import get_object_or_404, redirect, render
+from django.conf import settings
 
 from .models import Presentation
+from .ai import AIUnavailable, GenerationRequest, generate_presentation_draft
 
 
 SAFE_FONTS = {'Manrope', 'Arial', 'Georgia', 'Verdana', 'Trebuchet MS'}
@@ -33,23 +35,37 @@ def generate_presentation(request):
     if request.method != 'POST':
         return render(request, 'presentations.html')
 
-    lyrics = request.POST.get('lyrics', '').strip()
-    if not lyrics:
-        return render(request, 'presentations.html', {'error': 'Add some lyrics to create your presentation.'})
+    content = request.POST.get('content', request.POST.get('lyrics', '')).strip()
+    if not content:
+        return render(request, 'presentations.html', {
+            **_editor_context(title=request.POST.get('title', '')),
+            'error': 'Add some content before requesting a presentation.',
+        })
 
     appearance, image_error = _appearance_from_post(request)
     if image_error:
         return render(request, 'presentations.html', {
-            'error': image_error, 'lyrics': lyrics, 'title': request.POST.get('title', ''),
-            **appearance,
+            **_editor_context(title=request.POST.get('title', ''), lyrics=content, **appearance),
+            'error': image_error,
         })
 
-    slides = _make_slides(lyrics)
+    try:
+        draft = generate_presentation_draft(
+            GenerationRequest(content=content),
+            getattr(settings, 'SELAH_AI_PROVIDER', ''),
+        )
+    except AIUnavailable as exc:
+        return render(request, 'presentations.html', {
+            **_editor_context(title=request.POST.get('title', ''), lyrics=content, **appearance),
+            'error': f'{exc} Your content was not processed or saved.',
+        })
+
+    # Persist only provider-produced output. No local chunking fallback is used.
     presentation = Presentation.objects.create(
         owner=request.user,
-        title=request.POST.get('title', '').strip()[:200] or 'Untitled Presentation',
-        lyrics=lyrics,
-        slides=slides,
+        title=request.POST.get('title', '').strip()[:200] or draft.title or 'Untitled Presentation',
+        lyrics=content,
+        slides=draft.slides,
         **appearance,
     )
     return redirect('presentation_view', presentation_id=presentation.pk)
