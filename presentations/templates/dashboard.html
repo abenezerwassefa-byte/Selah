@@ -4,7 +4,7 @@
 
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/png" href="{% static 'selah-mark.png' %}">
-  <title>Selah | Your workspace</title><link rel="stylesheet" href="{% static 'css/dashboard.css' %}?v=studio-5"><link rel="stylesheet" href="{% static 'css/brand.css' %}?v=studio-3">
+  <title>Selah | Your workspace</title><link rel="stylesheet" href="{% static 'css/dashboard.css' %}?v=studio-9"><link rel="stylesheet" href="{% static 'css/brand.css' %}?v=studio-3">
 </head>
 
 <body>
@@ -16,8 +16,7 @@
     
     <nav class="sidebar-navigation">
       <a href="{% url 'user_dashboard' %}" class="nav-item active"><span class="nav-icon">⌂</span>Workspace</a>
-      <a href="{% url 'user_dashboard' %}#start-chat" class="nav-item new-chat-link" aria-label="Create a presentation"><span class="nav-icon">＋</span>Create presentation</a>
-      <a href="#previous-presentations" class="nav-item previous-link"><span class="nav-icon">▤</span>Previous presentations</a>
+        <a href="{% url 'user_dashboard' %}#start-chat" class="nav-item new-chat-link" aria-label="Start a new chat"><span class="nav-icon">＋</span>New chat</a>
     </nav>
     
     <div class="sidebar-bottom">
@@ -33,7 +32,7 @@
     <header class="top-header"><div class="header-start"><span class="workspace-label">SELAH STUDIO <i aria-hidden="true">·</i> PERSONAL WORKSPACE</span></div>
       <div class="header-actions"><details class="profile-menu-wrap"><summary class="profile-trigger" aria-label="Open account menu"><span class="header-avatar">{{ request.user.first_name|default:request.user.email|slice:':1'|upper }}</span></summary><div class="profile-dropdown"><div class="account-email">Signed in as<br><strong>{{ request.user.email }}</strong></div><a href="{% url 'account_settings' %}">Account settings</a><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Sign out</button></form></div></details></div>
     </header>
-    <div class="workspace-body">
+    <div class="workspace-body chat-only-workspace">
       <aside class="assistant-panel" aria-label="Presentation creation">
         <div class="assistant-heading"><div><span class="assistant-kicker">SELAH STUDIO</span><h1 class="first-run-title">Welcome back, {{ request.user.first_name|default:'friend' }}.<br>What are we preparing?</h1><h1 class="assistant-title">Your chat</h1></div><span class="assistant-orb" aria-hidden="true">✳</span></div>
         <p class="assistant-intro">Bring your content. Start with notes, lyrics, research, proposals, or ideas. AI presentation generation is planned and not available yet.</p>
@@ -45,43 +44,7 @@
         <p class="chat-status" role="status" hidden></p>
       </aside>
 
-      <section class="previous-section project-workspace" id="previous-presentations">
-      <div class="studio-intro"><p>YOUR WORKSPACE</p><h1>Welcome back, {{ request.user.first_name|default:'friend' }}.<br><span>What would you like to present?</span></h1><small>Bring your content. Selah helps shape the presentation.</small></div>
-      
-      <div class="previous-heading"><div><h2>Recent presentations</h2><p>Your saved presentations, ready to continue.</p></div><span class="slide-count">{{ presentations|length }} SAVED</span></div>
-      {% if presentations %}
-
-      <div class="project-grid">
-        {% for item in presentations %}
-        <article class="project-card saved-card">
-          <a class="project-open" href="{% url 'presentation_view' item.pk %}" aria-label="Open {{ item.title }}">
-            <div class="project-preview preview-black" style="background-color:{{ item.background }};{% if item.background_image %}background-image:linear-gradient(#0002,#0002),url('{{ item.background_image }}');{% endif %}">
-              <span class="preview-label">SELAH</span><div class="preview-content"><h3>{{ item.slides.0|default:item.title|linebreaksbr }}</h3></div><span class="slide-count">{{ item.slides|length }} SLIDES</span>
-            </div>
-          </a>
-          <div class="project-information"><a class="project-title" href="{% url 'presentation_view' item.pk %}"><h3>{{ item.title }}</h3><p>{{ item.created_at|date:'M j, Y' }}</p></a>
-            <details class="presentation-menu">
-              <summary aria-label="Actions for {{ item.title }}">&#8942;</summary>
-              <div class="presentation-menu-options"><a href="{% url 'edit_presentation' item.pk %}">Edit</a><button type="button" data-delete-target="delete-presentation-{{ item.pk }}">Delete</button></div>
-            </details>
-          </div>
-          <dialog class="confirm-dialog" id="delete-presentation-{{ item.pk }}" aria-labelledby="delete-title-{{ item.pk }}">
-            <form method="post" action="{% url 'delete_presentation' item.pk %}">
-              {% csrf_token %}
-              <h2 id="delete-title-{{ item.pk }}">Are you sure?</h2>
-              <p>This action cannot be reversed.</p>
-              <div class="confirm-actions"><button type="button" class="cancel-delete">Cancel</button><button type="submit" class="confirm-delete">Yes</button></div>
-            </form>
-          </dialog>
-        </article>
-        {% endfor %}
-      </div>
-      {% else %}
-      <div class="empty-library"><span class="empty-library-icon" aria-hidden="true">▤</span><h3>Your library starts here</h3><p>Your presentations will appear here when creation is available.</p></div>
-      {% endif %}
-      </section>
     </div>
-    <footer class="dashboard-footer"><span>SELAH © 2026</span><span>Bring your content. Selah shapes the presentation.</span></footer>
   </main>
 
 </div>
@@ -153,3 +116,6 @@
 
 </body>
 </html>
+
+
+
