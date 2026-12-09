@@ -28,9 +28,17 @@ function updateLyrics() {
 }
 function renderSlide() {
   previewLyrics.replaceChildren();
-  const sample = slides[activeSlide] || ['Amazing grace, how sweet the sound', 'That saved a wretch like me'];
-  sample.forEach(line => { const el = document.createElement('span'); el.textContent = line; previewLyrics.appendChild(el); });
-  previewCount.textContent = `${String(activeSlide + 1).padStart(2, '0')} / ${String(Math.max(1, slides.length)).padStart(2, '0')}`;
+  const currentSlide = slides[activeSlide];
+  if (currentSlide) {
+    currentSlide.forEach(line => { const el = document.createElement('span'); el.textContent = line; previewLyrics.appendChild(el); });
+    previewCount.textContent = `${String(activeSlide + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+  } else {
+    const empty = document.createElement('span');
+    empty.className = 'preview-empty';
+    empty.textContent = 'Your content preview will appear here';
+    previewLyrics.appendChild(empty);
+    previewCount.textContent = '00 / 00';
+  }
 }
 function updateColors() {
   document.getElementById('background-value').textContent = background.value.toUpperCase();
