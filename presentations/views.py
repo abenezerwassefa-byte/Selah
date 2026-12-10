@@ -7,7 +7,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.conf import settings
 
 from .models import Presentation
-from .ai import AIUnavailable, GenerationRequest, generate_presentation_draft
+from .ai import AIResponseError, AIUnavailable, GenerationRequest, generate_presentation_draft
 
 
 SAFE_FONTS = {'Manrope', 'Arial', 'Georgia', 'Verdana', 'Trebuchet MS'}
@@ -16,15 +16,15 @@ HEX_COLOR = re.compile(r'^#[0-9a-fA-F]{6}$')
 
 @login_required(login_url='login')
 def index(request):
-    return render(request, 'presentations.html')
+    return render(request, 'editor.html')
 
 
-def _make_slides(lyrics):
-    """Keep stanza breaks intact and arrange each stanza as two-line slides."""
-    stanzas = re.split(r'\n\s*\n', lyrics.strip())
+def _split_content_into_slides(content):
+    """Split manually edited content into readable two-line slides."""
+    sections = re.split(r'\n\s*\n', content.strip())
     slides = []
-    for stanza in stanzas:
-        lines = [line.strip() for line in stanza.splitlines() if line.strip()]
+    for section in sections:
+        lines = [line.strip() for line in section.splitlines() if line.strip()]
         slides.extend('\n'.join(lines[index:index + 2]) for index in range(0, len(lines), 2))
     return slides
 
@@ -33,19 +33,19 @@ def generate_presentation(request):
     if not request.user.is_authenticated:
         return redirect('login')
     if request.method != 'POST':
-        return render(request, 'presentations.html')
+        return render(request, 'editor.html', _editor_context())
 
-    content = request.POST.get('content', request.POST.get('lyrics', '')).strip()
+    content = request.POST.get('content', '').strip()
     if not content:
-        return render(request, 'presentations.html', {
+        return render(request, 'editor.html', {
             **_editor_context(title=request.POST.get('title', '')),
             'error': 'Add some content before requesting a presentation.',
         })
 
     appearance, image_error = _appearance_from_post(request)
     if image_error:
-        return render(request, 'presentations.html', {
-            **_editor_context(title=request.POST.get('title', ''), lyrics=content, **appearance),
+        return render(request, 'editor.html', {
+            **_editor_context(title=request.POST.get('title', ''), content=content, **appearance),
             'error': image_error,
         })
 
@@ -54,18 +54,18 @@ def generate_presentation(request):
             GenerationRequest(content=content),
             getattr(settings, 'SELAH_AI_PROVIDER', ''),
         )
-    except AIUnavailable as exc:
-        return render(request, 'presentations.html', {
-            **_editor_context(title=request.POST.get('title', ''), lyrics=content, **appearance),
+    except (AIUnavailable, AIResponseError) as exc:
+        return render(request, 'editor.html', {
+            **_editor_context(title=request.POST.get('title', ''), content=content, **appearance),
             'error': f'{exc} Your content was not processed or saved.',
         })
 
-    # Persist only provider-produced output. No local chunking fallback is used.
+    # Persist only validated provider output. No improvised fallback is used.
     presentation = Presentation.objects.create(
         owner=request.user,
         title=request.POST.get('title', '').strip()[:200] or draft.title or 'Untitled Presentation',
-        lyrics=content,
-        slides=draft.slides,
+        content=content,
+        slides=draft.to_storage(),
         **appearance,
     )
     return redirect('presentation_view', presentation_id=presentation.pk)
@@ -115,7 +115,7 @@ def _appearance_from_post(request, existing=None):
 def _editor_context(presentation=None, **values):
     defaults = {
         'title': presentation.title if presentation else '',
-        'lyrics': presentation.lyrics if presentation else '',
+        'content': presentation.content if presentation else '',
         'font': presentation.font if presentation else 'Manrope',
         'font_size': presentation.font_size if presentation else 42,
         'font_opacity': presentation.font_opacity if presentation else 100,
@@ -131,27 +131,27 @@ def _editor_context(presentation=None, **values):
 def edit_presentation(request, presentation_id):
     presentation = get_object_or_404(Presentation, pk=presentation_id, owner=request.user)
     if request.method == 'POST':
-        lyrics = request.POST.get('lyrics', '').strip()
+        content = request.POST.get('content', '').strip()
         appearance, image_error = _appearance_from_post(request, existing=presentation)
         context = _editor_context(
             presentation,
             title=request.POST.get('title', ''),
-            lyrics=lyrics,
+            content=content,
             **appearance,
-            error=image_error or ('Add some lyrics to update your presentation.' if not lyrics else ''),
+            error=image_error or ('Add some content to update your presentation.' if not content else ''),
         )
         if context['error']:
-            return render(request, 'presentations.html', context)
+            return render(request, 'editor.html', context)
 
         presentation.title = request.POST.get('title', '').strip()[:200] or 'Untitled Presentation'
-        presentation.lyrics = lyrics
-        presentation.slides = _make_slides(lyrics)
+        presentation.content = content
+        presentation.slides = _split_content_into_slides(content)
         for field, value in appearance.items():
             setattr(presentation, field, value)
         presentation.save()
         return redirect('presentation_view', presentation_id=presentation.pk)
 
-    return render(request, 'presentations.html', _editor_context(presentation))
+    return render(request, 'editor.html', _editor_context(presentation))
 
 
 @login_required(login_url='login')
@@ -162,20 +162,58 @@ def user_dashboard(request):
 @login_required(login_url='login')
 def previous_presentations(request):
     presentations = Presentation.objects.filter(owner=request.user).order_by('-created_at', '-pk')
+    for item in presentations:
+        saved_slides, _source_gaps = _unpack_saved_deck(item.slides)
+        item.slide_count = len(saved_slides)
+        if saved_slides and isinstance(saved_slides[0], dict):
+            item.preview_text = saved_slides[0].get('main_message') or saved_slides[0].get('title', item.title)
+        else:
+            item.preview_text = saved_slides[0] if saved_slides else item.title
     return render(request, 'previous_presentations.html', {'presentations': presentations})
 
 
-@login_required(login_url='login')
-def viewer(request):
-    return render(request, 'presentations.html')
+def _unpack_saved_deck(saved_value):
+    """Read both current structured envelopes and legacy string-slide arrays."""
+    if isinstance(saved_value, dict):
+        slide_values = saved_value.get('slides', [])
+        source_gaps = saved_value.get('source_gaps', [])
+    else:
+        slide_values = saved_value
+        source_gaps = []
+    if not isinstance(slide_values, list):
+        slide_values = []
+    if not isinstance(source_gaps, list):
+        source_gaps = []
+    return slide_values, source_gaps
+
+
+def _viewer_slide(slide, index):
+    """Normalize structured and historical slides for the Django template."""
+    if isinstance(slide, str):
+        return {'structured': False, 'text': slide, 'slide_number': index}
+    if not isinstance(slide, dict):
+        return {'structured': False, 'text': '', 'slide_number': index}
+    return {
+        'structured': True,
+        'slide_number': slide.get('slide_number', index),
+        'title': slide.get('title', ''),
+        'main_message': slide.get('main_message', ''),
+        'content_points': slide.get('content_points', []) if isinstance(slide.get('content_points', []), list) else [],
+        'supporting_evidence': slide.get('supporting_evidence', []) if isinstance(slide.get('supporting_evidence', []), list) else [],
+        'recommended_visual': slide.get('recommended_visual', ''),
+        'suggested_layout': slide.get('suggested_layout', ''),
+    }
 
 
 @login_required(login_url='login')
 def presentation_view(request, presentation_id):
     presentation = get_object_or_404(Presentation, pk=presentation_id, owner=request.user)
+    saved_slides, source_gaps = _unpack_saved_deck(presentation.slides)
+    viewer_slides = [_viewer_slide(slide, index) for index, slide in enumerate(saved_slides, start=1)]
     return render(request, 'viewer.html', {
         'presentation': presentation,
-        'slides': presentation.slides,
+        'slides': viewer_slides,
+        'source_gaps': source_gaps,
         'font': presentation.font,
         'font_size': presentation.font_size,
         'font_opacity': presentation.font_opacity / 100,
