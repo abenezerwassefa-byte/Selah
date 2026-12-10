@@ -36,7 +36,7 @@
           <article class="project-card saved-card">
             <a class="project-open" href="{% url 'presentation_view' item.pk %}" aria-label="Open {{ item.title }}">
               <div class="project-preview preview-black" style="background-color:{{ item.background }};{% if item.background_image %}background-image:linear-gradient(#0002,#0002),url('{{ item.background_image }}');{% endif %}">
-                <span class="preview-label">SELAH</span><div class="preview-content"><h3>{{ item.preview_text|default:item.title|linebreaksbr }}</h3></div><span class="slide-count">{{ item.slide_count }} SLIDES</span>
+                <span class="preview-label">SELAH</span><div class="preview-content"><h3>{{ item.preview_text|default:item.title|linebreaksbr }}</h3></div><span class="slide-count">{{ item.slide_count }} {% if item.slide_count == 1 %}SLIDE{% else %}SLIDES{% endif %}</span>
               </div>
             </a>
             <div class="project-information"><a class="project-title" href="{% url 'presentation_view' item.pk %}"><h3>{{ item.title }}</h3><p>{{ item.created_at|date:'M j, Y' }}</p></a><details class="presentation-menu"><summary aria-label="Actions for {{ item.title }}">&#8942;</summary><div class="presentation-menu-options"><a href="{% url 'edit_presentation' item.pk %}">Edit</a><button type="button" data-delete-target="delete-presentation-{{ item.pk }}">Delete</button></div></details></div>

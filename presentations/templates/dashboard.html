@@ -52,7 +52,7 @@
       </aside>
 
       <section class="project-workspace project-canvas" aria-label="Project workspace">
-        <div class="project-canvas-empty"><span class="project-canvas-mark" aria-hidden="true">✳</span><h2>Your project workspace</h2><p>This space is ready for your presentation. AI generation is planned and not available yet.</p></div>
+        <div class="project-canvas-empty"><span class="project-canvas-mark" aria-hidden="true">✳</span><h2>Your project workspace</h2><p>Generate a structured presentation with local Ollama from the presentation editor. This dashboard chat is not connected to the model yet.</p></div>
       </section>
 
     </div>
@@ -150,7 +150,7 @@
       if(message){const text = document.createElement('p'); text.textContent=message; bubble.append(text)}
       thread.append(bubble); input.value='';fitComposer();
       status.hidden=false;
-      status.textContent=messageFiles.length?'AI and file processing are not available yet. Your message and files have not been processed or saved.':'AI presentation generation is not available yet. Your content has not been processed or saved.';
+      status.textContent=messageFiles.length?'AI and file processing are not available in this chat yet. Your message and files have not been processed or saved.':'This dashboard chat is not connected to the AI provider yet. Use the presentation editor for local Ollama generation. Your content has not been processed or saved.';
       thread.scrollTop=thread.scrollHeight;
     };
     form.addEventListener('submit',event=>{event.preventDefault();send(input.value)});
