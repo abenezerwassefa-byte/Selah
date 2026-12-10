@@ -36,11 +36,11 @@
     <div class="workspace-body chat-only-workspace">
       <aside class="assistant-panel" aria-label="Presentation creation">
         <div class="assistant-heading"><div><span class="assistant-kicker">SELAH STUDIO</span><h1 class="first-run-title">Welcome back, {{ request.user.first_name|default:'friend' }}.<br>What are we preparing?</h1><h1 class="assistant-title">Your chat</h1></div><span class="assistant-orb" aria-hidden="true">✳</span></div>
-        <p class="assistant-intro">Bring your content. Start with notes, lyrics, research, proposals, or ideas. AI presentation generation is planned and not available yet.</p>
+        <p class="assistant-intro">Bring your content. Start with notes, documents, images, research, proposals, or ideas. AI presentation generation is planned and not available yet.</p>
         <div class="chat-thread" aria-live="polite" aria-label="Conversation">
           <div class="chat-message assistant-message"><span class="message-avatar"><img src="{% static 'selah-mark.png' %}" alt="Selah"></span><p>What would you like to create or adjust today?</p></div>
         </div>
-        <div class="chat-suggestions" aria-label="Content examples"><button type="button">Business proposal</button><button type="button">Lecture notes</button><button type="button">Worship lyrics</button></div>
+        <div class="chat-suggestions" aria-label="Content examples"><button type="button">Business proposal</button><button type="button">Lecture notes</button><button type="button">Research notes</button></div>
         <form class="chat-composer">
           <label class="visually-hidden" for="assistant-message">Message or presentation content</label>
           <input class="visually-hidden file-picker" type="file" id="assistant-files" multiple aria-label="Choose files to attach">
