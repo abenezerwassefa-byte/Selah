@@ -156,8 +156,13 @@ def edit_presentation(request, presentation_id):
 
 @login_required(login_url='login')
 def user_dashboard(request):
+    return render(request, 'dashboard.html')
+
+
+@login_required(login_url='login')
+def previous_presentations(request):
     presentations = Presentation.objects.filter(owner=request.user).order_by('-created_at', '-pk')
-    return render(request, 'dashboard.html', {'presentations': presentations})
+    return render(request, 'previous_presentations.html', {'presentations': presentations})
 
 
 @login_required(login_url='login')
@@ -185,4 +190,4 @@ def presentation_view(request, presentation_id):
 def delete_presentation(request, presentation_id):
     presentation = get_object_or_404(Presentation, pk=presentation_id, owner=request.user)
     presentation.delete()
-    return redirect('user_dashboard')
+    return redirect('previous_presentations')
