@@ -4,7 +4,7 @@
 
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/png" href="{% static 'selah-mark.png' %}">
-  <title>Selah | Your workspace</title><link rel="stylesheet" href="{% static 'css/dashboard.css' %}?v=studio-11"><link rel="stylesheet" href="{% static 'css/brand.css' %}?v=studio-3">
+  <title>Selah | Your workspace</title><link rel="stylesheet" href="{% static 'css/dashboard.css' %}?v=studio-12"><link rel="stylesheet" href="{% static 'css/brand.css' %}?v=studio-3">
 </head>
 
 <body>
@@ -16,7 +16,8 @@
     
     <nav class="sidebar-navigation">
       <a href="{% url 'user_dashboard' %}" class="nav-item active"><span class="nav-icon">⌂</span>Workspace</a>
-        <a href="{% url 'user_dashboard' %}#start-chat" class="nav-item new-chat-link" aria-label="Start a new chat"><span class="nav-icon">＋</span>New chat</a>
+      <a href="{% url 'user_dashboard' %}#start-chat" class="nav-item new-chat-link" aria-label="Start a new chat"><span class="nav-icon">＋</span>New chat</a>
+      <a href="{% url 'previous_presentations' %}" class="nav-item"><span class="nav-icon">▤</span>Previous presentations</a>
     </nav>
     
     <div class="sidebar-bottom">
@@ -40,7 +41,13 @@
           <div class="chat-message assistant-message"><span class="message-avatar"><img src="{% static 'selah-mark.png' %}" alt="Selah"></span><p>What would you like to create or adjust today?</p></div>
         </div>
         <div class="chat-suggestions" aria-label="Content examples"><button type="button">Business proposal</button><button type="button">Lecture notes</button><button type="button">Worship lyrics</button></div>
-        <form class="chat-composer"><label class="visually-hidden" for="assistant-message">Presentation content</label><textarea id="assistant-message" rows="1" placeholder="Paste your content, notes, lyrics, or ideas…" required></textarea><div class="composer-footer"><span>AI presentation generation is not available yet</span><button type="submit" aria-label="Generate presentation">↑</button></div></form>
+        <form class="chat-composer">
+          <label class="visually-hidden" for="assistant-message">Message or presentation content</label>
+          <input class="visually-hidden file-picker" type="file" id="assistant-files" multiple aria-label="Choose files to attach">
+          <div class="composer-attachments" aria-label="Selected attachments" aria-live="polite" hidden></div>
+          <textarea id="assistant-message" rows="1" placeholder="Message Selah or add files…"></textarea>
+          <div class="composer-footer"><button class="attach-trigger" type="button" aria-label="Attach files" title="Attach files">＋</button><span>AI and file processing are not available yet</span><button type="submit" aria-label="Send message">↑</button></div>
+        </form>
         <p class="chat-status" role="status" hidden></p>
       </aside>
 
@@ -77,7 +84,7 @@
       if(!matchMedia('(max-width: 750px)').matches) document.body.classList.add('nav-collapsed');
       menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Expand navigation');
       localStorage.setItem('selah-nav-collapsed','true');
-      thread.innerHTML=initialGreeting;input.value='';input.style.height='';status.hidden=true;
+      thread.innerHTML=initialGreeting;input.value='';input.style.height='';status.hidden=true;clearPendingFiles();
       history.replaceState(null,'',location.pathname+'#start-chat');window.scrollTo(0,0);input.focus();
     });
     menu.addEventListener('click', () => {
@@ -100,17 +107,50 @@
     });
     const form = document.querySelector('.chat-composer');
     const input = form.querySelector('textarea');
+    const fileInput = form.querySelector('.file-picker');
+    const attachmentTray = form.querySelector('.composer-attachments');
+    let pendingFiles = [];
+    let conversationFiles = [];
+    let nextFileId = 0;
     const fitComposer = () => { input.style.height='auto'; input.style.height=Math.min(input.scrollHeight,144)+'px'; input.style.overflowY=input.scrollHeight>144?'auto':'hidden'; };
     input.addEventListener('input',fitComposer);
     const thread = document.querySelector('.chat-thread');
     const status = document.querySelector('.chat-status');
+    const renderChips = (entries, removable, parent, onRemove) => {
+      parent.replaceChildren();
+      entries.forEach(entry=>{
+        const chip=document.createElement('span');chip.className='file-chip';
+        if(entry.url){const image=document.createElement('img');image.className='file-chip-thumb';image.src=entry.url;image.alt='';chip.append(image)}
+        else{const icon=document.createElement('span');icon.className='file-chip-icon';icon.setAttribute('aria-hidden','true');icon.textContent=(entry.file.name.split('.').pop()||'FILE').slice(0,4).toUpperCase();chip.append(icon)}
+        const name=document.createElement('span');name.className='file-chip-name';name.textContent=entry.file.name;name.title=entry.file.name;chip.append(name);
+        if(removable){const remove=document.createElement('button');remove.type='button';remove.className='file-chip-remove';remove.setAttribute('aria-label',`Remove ${entry.file.name}`);remove.textContent='×';remove.addEventListener('click',()=>onRemove(entry.id));chip.append(remove)}
+        parent.append(chip);
+      });
+      parent.hidden=entries.length===0;
+    };
+    const renderPendingFiles = () => renderChips(pendingFiles,true,attachmentTray,removePendingFile);
+    function removePendingFile(id){const removed=pendingFiles.find(entry=>entry.id===id);if(removed?.url)URL.revokeObjectURL(removed.url);pendingFiles=pendingFiles.filter(entry=>entry.id!==id);renderPendingFiles()}
+    function clearPendingFiles(){[...pendingFiles,...conversationFiles].forEach(entry=>{if(entry.url)URL.revokeObjectURL(entry.url)});pendingFiles=[];conversationFiles=[];renderPendingFiles()}
+    const addFiles = files => {
+      Array.from(files||[]).forEach(file=>{const url=file.type.startsWith('image/')?URL.createObjectURL(file):'';pendingFiles.push({id:++nextFileId,file,url})});
+      renderPendingFiles();
+    };
+    form.querySelector('.attach-trigger').addEventListener('click',()=>fileInput.click());
+    fileInput.addEventListener('change',()=>{addFiles(fileInput.files);fileInput.value=''});
+    form.addEventListener('dragover',event=>{if(event.dataTransfer?.types.includes('Files')){event.preventDefault();form.classList.add('is-file-dragover')}});
+    form.addEventListener('dragleave',event=>{if(!form.contains(event.relatedTarget))form.classList.remove('is-file-dragover')});
+    form.addEventListener('drop',event=>{if(event.dataTransfer?.files.length){event.preventDefault();form.classList.remove('is-file-dragover');addFiles(event.dataTransfer.files)}});
+    input.addEventListener('paste',event=>{const files=Array.from(event.clipboardData?.files||[]);if(files.length){event.preventDefault();addFiles(files)}});
     const send = async value => {
-      const message = value.trim(); if (!message) return;
+      const message = value.trim(); if (!message&&!pendingFiles.length) return;
       document.body.classList.add('project-started');
       const bubble = document.createElement('div'); bubble.className='chat-message user-message';
-      const text = document.createElement('p'); text.textContent=message; bubble.append(text); thread.append(bubble); input.value='';
+      const messageFiles=pendingFiles;pendingFiles=[];conversationFiles.push(...messageFiles);renderPendingFiles();
+      if(messageFiles.length){const previews=document.createElement('div');previews.className='message-attachments';renderChips(messageFiles,false,previews,()=>{});bubble.append(previews)}
+      if(message){const text = document.createElement('p'); text.textContent=message; bubble.append(text)}
+      thread.append(bubble); input.value='';fitComposer();
       status.hidden=false;
-      status.textContent='AI presentation generation is not available yet. Your content has not been processed or saved.';
+      status.textContent=messageFiles.length?'AI and file processing are not available yet. Your message and files have not been processed or saved.':'AI presentation generation is not available yet. Your content has not been processed or saved.';
       thread.scrollTop=thread.scrollHeight;
     };
     form.addEventListener('submit',event=>{event.preventDefault();send(input.value)});

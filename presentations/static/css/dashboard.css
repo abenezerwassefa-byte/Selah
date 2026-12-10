@@ -169,3 +169,42 @@ body.project-started .chat-only-workspace .project-workspace{min-width:0;min-hei
 body.project-started.chat-closed .chat-only-workspace{grid-template-columns:minmax(0,1fr)}
 body.project-started.chat-closed .chat-only-workspace .assistant-panel{display:none}
 @media(max-width:750px){.chat-only-workspace{height:calc(100% - 60px)}.chat-only-workspace .assistant-panel{width:100%}body.project-started .chat-only-workspace{display:flex;flex-direction:column;overflow:hidden}body.project-started .chat-only-workspace .assistant-panel{width:100%;height:62%;min-height:0;padding:14px 16px}.chat-only-workspace .chat-thread{min-height:0}body.project-started .chat-only-workspace .project-workspace{height:38%;min-height:0;width:100%;padding:0}.project-canvas-empty{padding:18px}.project-canvas-empty h2{font-size:18px}.project-canvas-mark{width:34px;height:34px;margin-bottom:10px}}
+
+/* Dedicated saved-presentation library page. */
+body.history-page{height:100vh;min-height:0;overflow:hidden}
+.history-page .dashboard-container{height:100vh;min-height:0;overflow:hidden}
+.history-page .main-content{height:100vh;min-height:0;overflow:hidden}
+.history-page .history-content{flex:1;min-height:0;padding:34px clamp(20px,3vw,44px);overflow-y:auto;overscroll-behavior:contain}
+.history-page .previous-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:24px}
+.history-kicker{color:#718673;font-size:8px;font-weight:700;letter-spacing:1.8px}
+.history-page .previous-heading h1{margin-top:8px;font-family:Manrope,sans-serif;font-size:clamp(23px,2.4vw,31px);font-weight:600;letter-spacing:-1px}
+.history-page .previous-heading p{margin-top:7px;color:var(--text-secondary);font-size:11px}
+.history-count{flex:none;padding-bottom:3px;color:#718673;font-size:8px;letter-spacing:1.4px}
+.history-page .project-grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:15px}
+.history-page .empty-library{min-height:300px;padding:42px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.history-page .empty-library h2{font-family:Manrope,sans-serif;font-size:16px;font-weight:600;color:var(--ink)}
+.history-page .empty-library p{max-width:350px;margin-top:8px;color:var(--text-secondary);font-size:11px;line-height:1.7}
+.history-page .empty-library a{display:inline-flex;align-items:center;gap:9px;margin-top:19px;padding:10px 14px;border-radius:5px;background:var(--sage);color:#fff;font-size:10px;font-weight:600}
+.history-page .empty-library a:hover{background:#435a49}
+@media(max-width:750px){.history-page .history-content{height:calc(100vh - 60px);padding:26px 17px}.history-page .previous-heading{align-items:flex-start;flex-direction:column;gap:12px}.history-page .project-grid{grid-template-columns:1fr}.history-page .project-preview{min-height:185px}}
+
+/* Local file previews in the chat composer and conversation. */
+.chat-composer{transition:border-color .18s,box-shadow .18s}
+.chat-composer.is-file-dragover{border-color:var(--sage);box-shadow:0 0 0 3px #526c5820}
+.chat-composer textarea{resize:none}
+.composer-footer{gap:10px}
+.composer-footer .attach-trigger{width:30px;height:30px;flex:none;display:grid;place-items:center;border:1px solid #dcded5;border-radius:7px;background:#f1f0eb;color:var(--sage);font-size:20px;line-height:1}
+.composer-footer .attach-trigger:hover{background:#e8eee6;border-color:#cbd8ca}
+.composer-footer>span{flex:1;line-height:1.4}
+.composer-attachments{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 9px}
+.composer-attachments[hidden]{display:none}
+.file-chip{min-width:0;max-width:min(230px,100%);height:34px;padding:4px 7px 4px 5px;display:inline-flex;align-items:center;gap:7px;border:1px solid #dedfd7;border-radius:8px;background:#f3f2ed;color:#42473f;font-size:9px;line-height:1}
+.file-chip-thumb,.file-chip-icon{width:24px;height:24px;flex:none;border-radius:5px}
+.file-chip-thumb{object-fit:cover;background:#e5e8e1}
+.file-chip-icon{display:grid;place-items:center;background:#e5ebe3;color:var(--sage);font-size:7px;font-weight:700;letter-spacing:.2px}
+.file-chip-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-chip-remove{width:19px;height:19px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:#777970;font-size:15px;line-height:1}
+.file-chip-remove:hover{background:#e5e4dc;color:#20221f}
+.message-attachments{max-width:100%;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px}
+.message-attachments .file-chip{max-width:205px;background:#f5f6f2;border-color:#d8e2d5}
+.user-message{flex-direction:column;align-items:flex-end}
