@@ -1,22 +1,16 @@
 # Selah
 
-Selah is a Django web app for preparing and presenting worship lyrics. Signed-in users can create lyric presentations, choose their appearance, save them to their own account, and present them in a browser.
+Selah is a Django presentation workspace for organizing source material and preparing clear, polished presentations for any audience.
 
-## What Selah currently does
+## Product status
 
-- Lets users create an account, sign in, update account details, and change their password.
-- Arranges lyrics into slides containing up to two lines each. Blank lines start a new stanza. This is deterministic Python logic; **no AI model is connected**.
-- Lets users choose a presentation title, background color or image, text color, typeface, font size, and text opacity.
-- Accepts JPG, PNG, and WebP background images up to 5 MB. The image is stored with the presentation in the database.
-- Saves presentations to the signed-in user's account. Users can view, edit, and delete their own saved presentations from the dashboard.
-- Provides a browser presentation viewer with previous/next buttons, keyboard navigation, and fullscreen mode.
-
-## Current limitations
-
-- Selah does not use AI to arrange or interpret lyrics.
-- Selah does not listen to audio or automatically follow a song.
-- There is no PowerPoint export or download feature. Presentations are viewed on the Selah website.
-- The project does not currently include a production deployment configuration.
+- Accounts include sign-up, sign-in, sign-out, and account settings.
+- The workspace starts with a chat-style content composer. Users can attach multiple file types, see local previews, remove attachments, paste files, or drop them into the composer.
+- Attachments currently stay in the browser session. They are not uploaded, stored, or processed by a model.
+- The presentation editor provides a live slide preview and controls for colors, typeface, font size, opacity, and a background image.
+- Saved presentations can be opened, edited, presented, and deleted by their owner.
+- Presentation generation uses Qwen3 4B through the local Ollama HTTP API by default. It validates structured JSON before saving and does not substitute fabricated slides when Ollama fails.
+- Generated slide content is stored in a versioned JSON envelope in the existing `slides` JSON field. The viewer supports this structured format and legacy saved slide strings; no migration is required for this change.
 
 ## Technology
 
@@ -25,7 +19,7 @@ Selah is a Django web app for preparing and presenting worship lyrics. Signed-in
 - PostgreSQL through `dj-database-url` and Psycopg
 - HTML, CSS, and JavaScript
 
-Install the runtime dependencies from `requirements.txt`.
+Install dependencies from `requirements.txt`.
 
 ## Run locally
 
@@ -52,17 +46,29 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-### 3. Create a local environment file
+### 3. Configure the local environment
 
-Create a `.env` file in the project root (the same directory as `manage.py`) and set a development-only secret key and a PostgreSQL connection URL:
+Create a `.env` file beside `manage.py` with a development-only secret and PostgreSQL URL:
 
 ```dotenv
 SECRET_KEY=replace-this-with-a-random-development-secret
 DEBUG=True
 DATABASE_URL=postgresql://selah_user:your_password@127.0.0.1:5432/selah
+SELAH_OLLAMA_URL=http://127.0.0.1:11434
+SELAH_OLLAMA_MODEL=qwen3:4b
+SELAH_OLLAMA_TIMEOUT=180
 ```
 
 Create the PostgreSQL database and user named in `DATABASE_URL` before continuing. `.env` is ignored by Git; do not commit secrets.
+
+Install [Ollama](https://ollama.com/download), then download and start the local model:
+
+```bash
+ollama pull qwen3:4b
+ollama serve
+```
+
+Keep Ollama running while Selah generates presentations. The adapter uses Python's standard library; no Ollama client package or paid API is required. If Ollama cannot be reached, the model is missing, or the response fails validation, Selah shows an error and does not save a generated presentation. For a Gunicorn deployment, allow enough request time for local inference (for example, `gunicorn --timeout 240 config.wsgi:application`).
 
 ### 4. Apply migrations and start Django
 
@@ -71,7 +77,7 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Create an account from the sign-up page to use the dashboard and presentation editor.
+Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/), create an account, and open the workspace.
 
 ## Main pages
 
@@ -81,24 +87,19 @@ Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Create an account from th
 | Sign in | `/accounts/login/` | Public |
 | Create account | `/accounts/signup/` | Public |
 | Account settings | `/accounts/settings/` | Signed-in users |
-| Presentation builder | `/user_dashboard/` | Signed-in users |
-| Dashboard and saved presentations | `/user_dashboard/dashboard/` | Signed-in users |
+| Workspace chat | `/user_dashboard/dashboard/` | Signed-in users |
+| Content editor | `/user_dashboard/` | Signed-in users |
+| Saved presentations | `/user_dashboard/previous-presentations/` | Signed-in users |
 | View a saved presentation | `/user_dashboard/presentations/<id>/` | Owner only |
 
-## Presentation controls
+## Structured generation
 
-In the presentation viewer, use the Previous and Next buttons or the arrow keys to change slides. Select **Fullscreen** (or press `F`) to enter fullscreen; press `Escape` or use the fullscreen control to leave it.
+Each new generated deck is saved with `schema_version`, `title`, `source_gaps`, and `slides`. Slides contain `slide_number`, `title`, `main_message`, `content_points`, `supporting_evidence`, `recommended_visual`, and `suggested_layout`. Source evidence must be copied from the supplied content; numeric claims in slide text are checked against that source. The viewer displays source notes, evidence, and creative visual/layout recommendations separately. Since saved decks use the existing JSON field, the structured format needs no database migration.
 
-## Tests and checks
+## Presentation viewer
 
-Run Django's test discovery with:
+Use Previous and Next or the arrow keys to move through slides. Select **Fullscreen** (or press `F`) to enter fullscreen; press `Escape` or use the fullscreen control to leave it.
 
-```bash
-python manage.py test
-```
+## Production
 
-The current `accounts` and `presentations` test modules do not yet contain test cases.
-
-## Production status
-
-For Render, set the build command to `pip install -r requirements.txt && python manage.py collectstatic --noinput` and the start command to `gunicorn config.wsgi:application`. WhiteNoise serves the collected files from `STATIC_ROOT`. Also set a production `SECRET_KEY`, `DEBUG=False`, and a non-empty `ALLOWED_HOSTS`, and enforce HTTPS for sign-in and session cookies.
+For Render, use `pip install -r requirements.txt && python manage.py collectstatic --noinput` as the build command and `gunicorn config.wsgi:application` as the start command. Set a production `SECRET_KEY`, `DEBUG=False`, and a non-empty `ALLOWED_HOSTS`, and enforce HTTPS for sign-in and session cookies.
