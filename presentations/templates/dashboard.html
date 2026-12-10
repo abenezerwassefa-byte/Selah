@@ -4,7 +4,7 @@
 
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/png" href="{% static 'selah-mark.png' %}">
-  <title>Selah | Your workspace</title><link rel="stylesheet" href="{% static 'css/dashboard.css' %}?v=studio-9"><link rel="stylesheet" href="{% static 'css/brand.css' %}?v=studio-3">
+  <title>Selah | Your workspace</title><link rel="stylesheet" href="{% static 'css/dashboard.css' %}?v=studio-11"><link rel="stylesheet" href="{% static 'css/brand.css' %}?v=studio-3">
 </head>
 
 <body>
@@ -43,6 +43,10 @@
         <form class="chat-composer"><label class="visually-hidden" for="assistant-message">Presentation content</label><textarea id="assistant-message" rows="1" placeholder="Paste your content, notes, lyrics, or ideas…" required></textarea><div class="composer-footer"><span>AI presentation generation is not available yet</span><button type="submit" aria-label="Generate presentation">↑</button></div></form>
         <p class="chat-status" role="status" hidden></p>
       </aside>
+
+      <section class="project-workspace project-canvas" aria-label="Project workspace">
+        <div class="project-canvas-empty"><span class="project-canvas-mark" aria-hidden="true">✳</span><h2>Your project workspace</h2><p>This space is ready for your presentation. AI generation is planned and not available yet.</p></div>
+      </section>
 
     </div>
   </main>
