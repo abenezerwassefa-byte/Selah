@@ -40,14 +40,41 @@
         <!-- Slide Display -->
         <section class="presentation-stage">
 
+            {% if source_gaps %}
+            <details class="source-notes">
+                <summary>Source notes to review ({{ source_gaps|length }})</summary>
+                <ul>
+                    {% for note in source_gaps %}
+                    <li>
+                        <strong>{% if note.kind == 'contradiction' %}Conflicting source information{% else %}Missing information{% endif %}</strong>
+                        <span>{{ note.description }}</span>
+                        {% if note.source_evidence %}<blockquote>{% for excerpt in note.source_evidence %}<p>{{ excerpt }}</p>{% endfor %}</blockquote>{% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </details>
+            {% endif %}
+
             <div class="slide-wrapper" id="slideWrapper">
 
                 {% for slide in slides %}
 
-                    <div class="slide {% if forloop.first %}active{% endif %}">
-
-                        <p class="slide-text">{{ slide }}</p>
-
+                    <div class="slide {% if forloop.first %}active{% endif %}{% if slide.structured %} structured-slide{% endif %}">
+                        {% if slide.structured %}
+                        <div class="structured-slide-header">
+                            <span class="structured-slide-number">SLIDE {{ slide.slide_number|stringformat:'02d' }}</span>
+                            <h1>{{ slide.title }}</h1>
+                        </div>
+                        <p class="slide-main-message">{{ slide.main_message }}</p>
+                        {% if slide.content_points %}<ul class="slide-points">{% for point in slide.content_points %}<li>{{ point }}</li>{% endfor %}</ul>{% endif %}
+                        {% if slide.supporting_evidence %}<details class="slide-evidence"><summary>Supporting evidence</summary><ul>{% for evidence in slide.supporting_evidence %}<li>{{ evidence }}</li>{% endfor %}</ul></details>{% endif %}
+                        <div class="slide-recommendations">
+                            {% if slide.recommended_visual %}<p><strong>Visual recommendation</strong>{{ slide.recommended_visual }}</p>{% endif %}
+                            {% if slide.suggested_layout %}<p><strong>Suggested layout</strong>{{ slide.suggested_layout }}</p>{% endif %}
+                        </div>
+                        {% else %}
+                        <p class="slide-text">{{ slide.text }}</p>
+                        {% endif %}
                     </div>
 
                 {% empty %}

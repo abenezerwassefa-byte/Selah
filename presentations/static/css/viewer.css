@@ -150,6 +150,34 @@ body {
     opacity: var(--slide-text-opacity, 1);
 }
 
+.slide.structured-slide {
+    max-height: min(74vh, 860px);
+    overflow-y: auto;
+    padding: clamp(22px, 4vw, 54px);
+    border: 1px solid #ffffff26;
+    border-radius: 18px;
+    background: #080a09a8;
+    text-align: left;
+}
+
+.structured-slide-header { margin-bottom: 22px; }
+.structured-slide-number { color: #a6b7a5; font-size: 11px; letter-spacing: 2.2px; }
+.structured-slide-header h1 { margin-top: 12px; font-size: clamp(28px, 4vw, 54px); line-height: 1.12; }
+.slide-main-message { max-width: 900px; margin-bottom: 22px; font-size: clamp(22px, 2.8vw, 38px); font-weight: 600; line-height: 1.25; }
+.slide-points { display: grid; gap: 12px; margin: 0 0 22px; padding-left: 1.25em; color: var(--slide-text-color, #f5f5f5); font-size: clamp(17px, 1.8vw, 24px); line-height: 1.45; }
+.slide-points li::marker { color: #9caf99; }
+.slide-evidence, .source-notes { color: #d0d6d0; font-size: 14px; line-height: 1.5; }
+.slide-evidence summary, .source-notes summary { width: fit-content; cursor: pointer; color: #b6c7b4; }
+.slide-evidence ul, .source-notes ul { display: grid; gap: 8px; margin-top: 10px; padding-left: 20px; }
+.slide-recommendations { display: flex; flex-wrap: wrap; gap: 18px 32px; margin-top: 22px; padding-top: 16px; border-top: 1px solid #ffffff24; color: #c2c8c2; font-size: 13px; }
+.slide-recommendations p { display: grid; gap: 4px; max-width: 440px; }
+.slide-recommendations strong { color: #a6b7a5; font-size: 10px; letter-spacing: 1.1px; text-transform: uppercase; }
+.source-notes { position: absolute; z-index: 1; top: 16px; left: 50%; width: min(760px, calc(100% - 32px)); transform: translateX(-50%); padding: 12px 16px; border: 1px solid #ffffff30; border-radius: 10px; background: #111512ed; }
+.source-notes li { padding-left: 4px; }
+.source-notes li strong { display: block; color: #e8c987; }
+.source-notes blockquote { margin: 6px 0 0 12px; padding-left: 10px; border-left: 2px solid #8ea28d; color: #aeb7ae; }
+.source-notes blockquote p + p { margin-top: 4px; }
+
 /* ==============================
    SLIDE TRANSITION
 ================================= */
@@ -273,6 +301,8 @@ body {
     .fullscreen-btn { top: 25px; right: 20px; }
 
     .slide-text { font-size: min(var(--slide-font-size, 42px), 8vw); }
+
+    .slide.structured-slide { max-height: 72vh; padding: 20px; }
 
     .presentation-label {
         display: none;

@@ -24,7 +24,7 @@
     <section class="editor">
       <div class="eyebrow"><span class="eyebrow-icon">✳</span> PRESENTATION EDITOR</div>
       <h1>{% if edit_mode %}Refine your<br><em>presentation.</em>{% else %}Bring your<br><em>content.</em>{% endif %}</h1>
-      <p class="lede">Work with notes, documents, images, research, proposals, or ideas. AI presentation generation is planned, but not available yet.</p>
+      <p class="lede">Qwen3 4B structures your source content through local Ollama. Your information stays authoritative; missing or conflicting details are flagged instead of guessed.</p>
 
       {% if error %}<div class="error-message" role="alert">{{ error }}</div>{% endif %}
       <form method="post" action="{% if edit_mode %}{% url 'edit_presentation' presentation.pk %}{% else %}{% url 'generate_presentation' %}{% endif %}" enctype="multipart/form-data" id="presentation-form">
@@ -34,7 +34,7 @@
         <div class="field-heading content-heading"><label for="presentation-content">Your content</label><span class="optional">PASTE OR TYPE</span></div>
         <div class="content-box">
           <textarea id="presentation-content" name="content" placeholder="Paste your notes, text, or ideas…" required>{{ content|default:'' }}</textarea>
-          <div class="content-meta"><span><span class="sparkle">✦</span> Live preview only · AI generation is not available yet</span><span id="line-count">0 lines</span></div>
+          <div class="content-meta"><span><span class="sparkle">✦</span> Grounded in your supplied source</span><span id="line-count">0 lines</span></div>
         </div>
 
         <div class="settings-title"><div><h2>Make it yours</h2><p>A few thoughtful touches for your screen.</p></div><span class="sliders-icon">☷</span></div>
@@ -47,7 +47,7 @@
           <div class="setting"><label for="background-image">Background image <span class="unit">OPTIONAL</span></label><label class="upload-control" for="background-image"><span>＋</span><span id="upload-label">{% if background_image %}Replace current image{% else %}Choose an image{% endif %}</span><input type="file" name="background_image" id="background-image" accept="image/png,image/jpeg,image/webp"></label></div>
         </div>
         <button class="create-button" type="submit"><span class="button-sparkle">✦</span> {% if edit_mode %}Save changes{% else %}Generate presentation{% endif %} <span class="button-arrow">↗</span></button>
-        <p class="privacy-note"><span>◌</span> {% if edit_mode %}Updates stay private to your account.{% else %}AI generation is not active; submitting will not process or save this content.{% endif %}</p>
+        <p class="privacy-note"><span>◌</span> {% if edit_mode %}Updates stay private to your account.{% else %}Generation runs through your local Ollama service; the validated presentation is saved to your account.{% endif %}</p>
       </form>
     </section>
 
@@ -55,7 +55,7 @@
       <div class="preview-heading"><div><span class="preview-label">LIVE PREVIEW</span><span class="preview-caption">Your slides, as they’ll appear</span></div><span class="live-pill"><i></i> LIVE</span></div>
       <div class="screen-shell"><div class="screen" id="preview-screen" data-background-image="{{ background_image }}"><div class="screen-top"><span class="screen-brand"><img src="{% static 'selah-mark.png' %}" alt="Selah"></span><span class="screen-mark">✳</span></div><div class="slide-content" id="preview-content"></div><div class="screen-bottom"><span id="preview-count">00 / 00</span><span>SELAH PRESENTATION</span></div></div></div>
       <div class="preview-controls"><span class="preview-note"><span>✦</span> Live preview of your content.</span><span class="keyboard-hint">← <b>→</b></span></div>
-      <div class="how-card"><span class="how-icon">✳</span><div><strong>AI generation is planned</strong><p>This preview is not generated or saved.</p></div><span class="how-arrow">↗</span></div>
+      <div class="how-card"><span class="how-icon">✳</span><div><strong>Local structured generation</strong><p>Qwen3 4B · Ollama · source-grounded output</p></div><span class="how-arrow">↗</span></div>
       <div class="footnote">MADE WITH CARE, FOR THE MOMENTS THAT MATTER.</div>
     </aside>
   </main>
