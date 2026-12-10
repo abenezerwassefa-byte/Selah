@@ -6,7 +6,7 @@ class Presentation(models.Model):
     owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
                               related_name='presentations', null=True, blank=True)
     title = models.CharField(max_length=200, default="Untitled Presentation")
-    lyrics = models.TextField()
+    content = models.TextField()
 
     # Generated slide content
     slides = models.JSONField(default=list)

@@ -9,6 +9,4 @@ urlpatterns = [
     path('presentations/<int:presentation_id>/edit/', views.edit_presentation, name='edit_presentation'),
     path('presentations/<int:presentation_id>/delete/', views.delete_presentation, name='delete_presentation'),
     path('presentations/<int:presentation_id>/', views.presentation_view, name='presentation_view'),
-    path('viewer/', views.viewer, name='viewer'),
-
 ]

@@ -94,9 +94,11 @@ DATABASES = {
     )
 }
 
-# Optional dotted path to a provider implementing presentations.ai.PresentationGenerator.
-# Left unset until a local or hosted model adapter is intentionally configured.
-SELAH_AI_PROVIDER = os.getenv('SELAH_AI_PROVIDER', '').strip()
+# Local Ollama adapter. It uses Qwen3 4B by default and can be overridden locally.
+SELAH_AI_PROVIDER = os.getenv(
+    'SELAH_AI_PROVIDER',
+    'presentations.ai.ollama.OllamaPresentationGenerator',
+).strip()
 
 
 # Password validation
@@ -136,7 +138,7 @@ USE_TZ = True
 STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
-# Background artwork is uploaded with the lyric form. Allow the view's 5 MB
+# Background artwork is uploaded with the presentation editor. Allow the view's 5 MB
 # per-image limit plus multipart form overhead.
 DATA_UPLOAD_MAX_MEMORY_SIZE = 7 * 1024 * 1024
 
